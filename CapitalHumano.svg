@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Equipo de trabajo diverso</title>
+  <desc id="desc">Ilustración de un equipo colaborando en un entorno de trabajo.</desc>
+  <defs>
+	<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+	  <stop offset="0" stop-color="#f4f0e8"/>
+	  <stop offset="1" stop-color="#dce8e2"/>
+	</linearGradient>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <circle cx="1010" cy="120" r="150" fill="#e8c98b" opacity=".38"/>
+  <path d="M0 520c185-85 323-94 506-36 216 69 418 56 694-30v221H0z" fill="#b9d0c5" opacity=".72"/>
+  <rect x="210" y="350" width="780" height="190" rx="24" fill="#fffdf8" stroke="#c5d0ca" stroke-width="5"/>
+  <rect x="270" y="390" width="290" height="110" rx="12" fill="#e5ece8"/>
+  <path d="M305 465h216M305 440h148M305 415h180" stroke="#547b6b" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+  <rect x="600" y="390" width="330" height="110" rx="12" fill="#f2e7ce"/>
+  <path d="M640 470l54-47 45 30 57-54 93 71" fill="none" stroke="#a67832" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="405" cy="250" r="64" fill="#c98c65"/>
+  <path d="M330 350c12-61 53-92 100-92s88 31 100 92" fill="#315f50"/>
+  <path d="M369 189c9-50 88-70 123-22l8 43H360z" fill="#343c3a"/>
+  <circle cx="600" cy="225" r="68" fill="#edc39d"/>
+  <path d="M515 350c14-68 53-103 102-103s89 35 103 103" fill="#bd8c3e"/>
+  <path d="M532 199c8-73 126-86 146-7l-7 35H530z" fill="#493b35"/>
+  <circle cx="795" cy="250" r="64" fill="#9f654a"/>
+  <path d="M720 350c12-61 53-92 100-92s88 31 100 92" fill="#547b91"/>
+  <path d="M730 202c17-52 88-64 127-19l7 31H723z" fill="#292f30"/>
+  <path d="M485 317l76 33M714 317l-76 33" stroke="#d4a36b" stroke-width="12" stroke-linecap="round"/>
+</svg>

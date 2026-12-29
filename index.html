@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Memoria de Responsabilidad Social Corporativa — Bastión OT Consultores, S.A.</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Corporate technology and sustainability palette */
+      --navy: #0F2744;
+      --navy-light: #1E3A5F;
+      --emerald: #10B981;
+      --emerald-hover: #059669;
+      --indigo: #4F46E5;
+      --teal: #0D9488;
+
+      --background: #F4F7FB;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #FFFFFF;
+      --surface-container-high: #E2E8F0;
+
+      --on-surface: #1E293B;
+      --on-surface-variant: #64748B;
+
+      --outline: #0F2744;
+      --outline-variant: #E2E8F0;
+
+      --primary: #0F2744;
+      --on-primary: #FFFFFF;
+      --primary-container: #10B981;
+      --on-primary-container: #FFFFFF;
+      --secondary: #64748B;
+      --secondary-soft: rgba(15, 39, 68, 0.08);
+      --tertiary: #4F46E5;
+      --tertiary-soft: rgba(79, 70, 229, 0.12);
+      --error: #0D9488;
+      --on-error: #FFFFFF;
+
+      /* Theme header banner surface tokens */
+      --banner-bg: #0F2744;
+      --banner-bg-deep: #0F2744;
+      --banner-ink: #FFFFFF;
+      --banner-muted: rgba(255, 255, 255, 0.86);
+      --banner-grid: rgba(255, 255, 255, 0.18);
+      --banner-grid-strong: rgba(16, 185, 129, 0.72);
+      --banner-line: rgba(255, 255, 255, 0.22);
+      --banner-line-soft: rgba(255, 255, 255, 0.12);
+      --banner-pine: rgba(16, 185, 129, 0.5);
+      --banner-card-tint: rgba(255, 255, 255, 0.1);
+
+      /* Data series */
+      --data-1: #0F2744;
+      --data-2: #10B981;
+      --data-3: #4F46E5;
+      --data-4: #0D9488;
+      --data-context: #E2E8F0;
+
+      /* Modern system sans-serif typography */
+      --font-headline: Inter, 'Segoe UI', sans-serif;
+      --font-body: Inter, 'Segoe UI', sans-serif;
+      --font-label: Inter, 'Segoe UI', sans-serif;
+
+      /* Shape and surfaces */
+      --rounded: 10px;
+      --rounded-lg: 16px;
+      --rounded-full: 999px;
+      --card-shadow: 0 12px 30px rgba(15, 39, 68, 0.08);
+
+      /* Style effects */
+      --section-rule: 1px solid var(--outline-variant);
+      --card-border: 1px solid #E2E8F0;
+      --badge-radius: 999px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared semantic tokens */
+      --positive: #10B981;
+      --positive-soft: rgba(16, 185, 129, 0.12);
+      --warning: #0D9488;
+      --focus: #10B981;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.45rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.5rem);
+      --subhead-size: clamp(1.2rem, 1.05rem + 0.55vw, 1.45rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Accessibility */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Dossier bar & typography */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    h1.report-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.42;
+      margin: 0 0 var(--space-xl) 0;
+      max-width: 65ch;
+    }
+
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.24;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface);
+    }
+
+    h4.card-heading {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.35;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Cards & Surfaces */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.85rem, 1.4rem + 1.4vw, 2.5rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-delta {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    .tag-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+
+    .tag-badge.positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .tag-badge.secondary {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+
+    /* Grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-balanced {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 440px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 439px) {
+      .card-inner-split {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Navigation Index Strip */
+    .topic-index-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .topic-nav-btn {
+      appearance: none;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      font-family: inherit;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .topic-nav-btn:hover {
+      background: var(--surface-container);
+      border-top-color: var(--primary-container);
+      transform: translateY(-2px);
+    }
+    .topic-nav-btn strong {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .topic-nav-btn span.nav-sub {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    /* Theme Header Banners (Editorial Subtitles Banner Pattern) */
+    .topic-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      padding-top: var(--space-md);
+    }
+
+    .topic-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--rounded-lg);
+      background: var(--banner-bg);
+      color: var(--banner-ink);
+      padding: var(--space-xl) var(--space-xl);
+      border-bottom: 4px solid var(--primary-container);
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .topic-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+
+    .topic-banner-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .topic-banner-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .topic-banner-eyebrow .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .topic-banner-eyebrow .banner-std {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--banner-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .topic-banner h2 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: var(--heading-tracking);
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--banner-ink);
+    }
+
+    .topic-banner p.banner-deck {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--banner-muted);
+      margin: 0;
+      max-width: 58ch;
+    }
+
+    .topic-banner-metric {
+      position: relative;
+      z-index: 2;
+      background: var(--banner-card-tint);
+      border: 1px solid var(--banner-line);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      backdrop-filter: blur(6px);
+    }
+    .topic-banner-metric .metric-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary-container);
+      margin-bottom: var(--space-xs);
+    }
+    .topic-banner-metric .metric-big {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      color: var(--banner-ink);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+    }
+    .topic-banner-metric .metric-note {
+      font-size: 0.875rem;
+      color: var(--banner-muted);
+      margin-top: var(--space-xs);
+      line-height: 1.4;
+    }
+
+    .topic-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .topic-gallery figure {
+      margin: 0;
+      overflow: hidden;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .topic-gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: var(--surface-container);
+    }
+    .topic-gallery figcaption {
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.4;
+    }
+
+    /* Section Header Divider */
+    .sub-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Illustration Frames (Crisp side-by-side vector panels) */
+    .visual-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .visual-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--rounded);
+    }
+    .visual-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      line-height: 1.4;
+    }
+
+    /* Tables */
+    .table-scroll {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.editorial-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    table.editorial-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+    }
+    table.editorial-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.editorial-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.editorial-table tbody tr:hover {
+      background: var(--background);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Interactive Filter Controls */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .btn-filter {
+      appearance: none;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-filter:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-filter.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-preset {
+      appearance: none;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--secondary);
+      background: var(--surface-container-low);
+      color: var(--secondary);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-preset:hover {
+      background: var(--secondary-soft);
+    }
+    .btn-preset.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+
+    /* Form Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+    }
+    .control-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-md);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="number"] {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      width: 140px;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    /* 7-Stage Interactive Lifecycle Stepper */
+    .lifecycle-steps {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .stage-btn {
+      appearance: none;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      min-height: 76px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      text-align: left;
+      font-family: inherit;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background: var(--surface-container);
+    }
+    .stage-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .stage-btn .stage-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      opacity: 0.85;
+    }
+    .stage-btn.is-active .stage-num {
+      color: var(--primary-container);
+      opacity: 1;
+    }
+    .stage-btn .stage-name {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    /* Policies P1-P12 Grid */
+    .policies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .policy-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .policy-card.is-hidden {
+      display: none;
+    }
+    .policy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Values Strip */
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .value-pill-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 2px solid var(--primary-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    /* Progress bar for indicators */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .progress-fill.positive {
+      background: var(--positive);
+    }
+
+    /* Chart container */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 330px;
+      height: 340px;
+    }
+
+    /* Details / Collapsible disclosure */
+    details.methodology-drawer {
+      background: var(--surface-container);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.methodology-drawer summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.methodology-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* SVG theme color classes (using CSS variables only) */
+    .svg-bg-dark { fill: var(--banner-bg-deep); }
+    .svg-bg-slate { fill: var(--secondary); }
+    .svg-bg-stone { fill: var(--surface-container); }
+    .svg-bg-white { fill: var(--surface-container-low); }
+    .svg-bg-gold { fill: var(--primary-container); }
+    .svg-bg-pine { fill: var(--positive); }
+    .svg-bg-amber-soft { fill: var(--tertiary-soft); }
+    .svg-bg-pine-soft { fill: var(--positive-soft); }
+    .svg-bg-slate-soft { fill: var(--secondary-soft); }
+    .svg-stroke-outline { stroke: var(--outline-variant); }
+    .svg-stroke-slate { stroke: var(--secondary); }
+    .svg-stroke-gold { stroke: var(--primary-container); }
+    .svg-stroke-pine { stroke: var(--positive); }
+    .svg-stroke-ink { stroke: var(--on-surface); }
+    .svg-text-ink { fill: var(--on-surface); font-family: var(--font-body); }
+    .svg-text-muted { fill: var(--on-surface-variant); font-family: var(--font-label); }
+    .svg-text-white { fill: var(--on-primary); font-family: var(--font-body); }
+    .svg-text-gold { fill: var(--tertiary); font-family: var(--font-label); }
+
+    /* Responsive breakpoints */
+    @media (max-width: 960px) {
+      .topic-index-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-asymmetric, .split-balanced { grid-template-columns: minmax(0, 1fr); }
+      .topic-banner { grid-template-columns: minmax(0, 1fr); }
+      .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .lifecycle-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .topic-index-grid { grid-template-columns: minmax(0, 1fr); }
+      .values-grid { grid-template-columns: minmax(0, 1fr); }
+      .topic-banner { padding: var(--space-lg); }
+      .control-row { flex-direction: column; align-items: stretch; }
+      input[type="number"] { width: 100%; }
+      .chart-box { min-height: 280px; height: 290px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item { opacity: 1; transform: none; }
+    }
+
+    /* Corporate cover, fixed mission navigation and responsive surfaces */
+    html { scroll-padding-top: 8rem; }
+    body { line-height: 1.65; }
+    .page-grid {
+      overflow: visible;
+      padding-top: 8.5rem;
+    }
+    .page-grid > header {
+      padding: clamp(1.5rem, 5vw, 3.5rem);
+      color: #FFFFFF;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .page-grid > header .dossier-bar { border-color: rgba(255, 255, 255, 0.24); }
+    .page-grid > header .dossier-meta { color: rgba(255, 255, 255, 0.78); }
+    .page-grid > header .dossier-pill {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+    h1.report-title { color: #FFFFFF; }
+    .standfirst { color: rgba(255, 255, 255, 0.86); }
+
+    .topic-index-grid {
+      position: fixed;
+      z-index: 1000;
+      inset: 0 0 auto;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      width: 100%;
+      margin: 0;
+      padding: 0.65rem max(var(--space-md), calc((100vw - 1200px) / 2 + var(--space-lg)));
+      background: var(--navy);
+      border-bottom: 3px solid var(--emerald);
+      box-shadow: 0 8px 20px rgba(15, 39, 68, 0.18);
+    }
+    .topic-nav-btn {
+      min-height: 60px;
+      padding: 0.55rem 0.75rem;
+      gap: 0.2rem;
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 2px solid var(--mission-accent, var(--emerald));
+      border-radius: 10px;
+    }
+    .topic-nav-btn strong { color: #FFFFFF; font-size: 0.95rem; }
+    .topic-nav-btn span.nav-sub { color: rgba(255, 255, 255, 0.72); font-size: 0.75rem; }
+    .topic-nav-btn:hover,
+    .topic-nav-btn:focus-visible {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.14);
+      border-top-color: var(--emerald);
+      transform: translateY(-1px);
+    }
+    .topic-nav-btn:nth-child(1) { --mission-accent: #0F2744; }
+    .topic-nav-btn:nth-child(2) { --mission-accent: #10B981; }
+    .topic-nav-btn:nth-child(3) { --mission-accent: #4F46E5; }
+    .topic-nav-btn:nth-child(4) { --mission-accent: #0D9488; }
+
+    .figure-card,
+    .visual-frame,
+    .topic-gallery figure,
+    .table-scroll,
+    .policy-card,
+    .value-pill-card,
+    details.methodology-drawer {
+      background: #FFFFFF;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .figure-card { border-left: 4px solid var(--emerald); }
+    .topic-gallery figure { overflow: hidden; }
+    .topic-gallery figcaption { font-family: var(--font-body); }
+    .aside-box {
+      background: #FFFFFF;
+      border: var(--card-border);
+      border-top: 3px solid var(--emerald);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .policy-card { border-left: 4px solid var(--emerald); }
+    .value-pill-card { border-top: 3px solid var(--emerald); }
+
+    .btn-filter.is-active,
+    .stage-btn.is-active,
+    .btn-preset.is-active {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+    .btn-filter:hover,
+    .btn-preset:hover,
+    .stage-btn:hover { border-color: var(--emerald); }
+    .btn-preset { border-color: var(--emerald); color: var(--emerald-hover); }
+    .btn-preset.is-active:hover,
+    .btn-filter.is-active:hover,
+    .stage-btn.is-active:hover { background: var(--emerald-hover); }
+    .tag-badge,
+    .tag-badge.positive {
+      color: var(--navy);
+      background: rgba(16, 185, 129, 0.12);
+      border-radius: var(--badge-radius);
+    }
+    .tag-badge.secondary {
+      color: var(--navy);
+      background: rgba(15, 39, 68, 0.08);
+    }
+    table.editorial-table thead th {
+      color: #FFFFFF;
+      background: var(--navy);
+      border-bottom: 3px solid var(--emerald);
+    }
+    table.editorial-table tbody tr:hover { background: var(--background); }
+    .topic-section { scroll-margin-top: 8rem; }
+    .topic-banner {
+      background-color: var(--navy);
+      background-image: linear-gradient(90deg, rgba(15, 39, 68, 0.90) 0%, rgba(15, 39, 68, 0.68) 100%), url("Subtitulos.jpeg");
+      background-size: cover;
+      background-position: center;
+      border-bottom: 4px solid var(--mission-accent, var(--emerald));
+      box-shadow: var(--card-shadow);
+    }
+    .topic-banner-bg { opacity: 0.18; }
+    .topic-banner h2,
+    .topic-banner p.banner-deck,
+    .topic-banner-eyebrow .banner-std { color: #FFFFFF; }
+    .topic-banner-eyebrow .dossier-pill {
+      color: #FFFFFF;
+      background: var(--mission-accent, var(--emerald));
+    }
+    .topic-banner-metric { background: rgba(255, 255, 255, 0.1); }
+    .topic-banner-metric .metric-kicker { color: var(--emerald); }
+    #tema-1 { --mission-accent: #0F2744; }
+    #tema-2 { --mission-accent: #10B981; }
+    #tema-3 { --mission-accent: #4F46E5; }
+    #tema-4 { --mission-accent: #0D9488; }
+
+    @media (max-width: 960px) {
+      .topic-index-grid {
+        grid-template-columns: repeat(4, minmax(190px, 1fr));
+        overflow-x: auto;
+        padding-inline: var(--space-md);
+      }
+      .page-grid { padding-top: 8rem; }
+    }
+    @media (max-width: 640px) {
+      html { scroll-padding-top: 6rem; }
+      .page-grid { padding: 6.5rem var(--space-md) var(--space-md); }
+      .topic-index-grid {
+        grid-template-columns: repeat(4, minmax(160px, 1fr));
+        gap: var(--space-xs);
+        padding: 0.5rem var(--space-sm);
+      }
+      .topic-nav-btn { min-height: 48px; padding: 0.45rem 0.6rem; }
+      .topic-nav-btn strong { font-size: 0.82rem; }
+      .topic-nav-btn span.nav-sub { display: none; }
+      .topic-banner { padding: var(--space-lg); }
+      .topic-section { scroll-margin-top: 6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- PORTADA / ENCABEZADO DEL INFORME -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Memoria de RSC · Hito 3</span>
+          <span class="dossier-meta">Bastión OT Consultores, S.A. · Grupo 17</span>
+        </div>
+        <span class="dossier-meta">Ciudad de Guatemala · Estándares GRI &amp; AA1000</span>
+      </div>
+
+      <h1 class="report-title">Seguridad industrial sin paradas, valor económico y compromiso sostenible</h1>
+      <p class="standfirst">
+        Memoria de Responsabilidad Social Corporativa de Bastión OT Consultores, S.A.:
+        protegemos infraestructuras críticas y Tecnología de Operación (OT) integrando
+        rentabilidad sostenible, circularidad tecnológica, desarrollo humano e impacto comunitario.
+      </p>
+
+      <!-- 4 Cifras Clave de Portada -->
+      <div class="card-grid" aria-label="Indicadores principales del informe">
+        <div class="figure-card">
+          <div class="figure-label">Continuidad Operativa</div>
+          <div class="figure-value">US$ 50k–300k/h</div>
+          <div class="figure-delta">Costo de parada evitada sin detener la planta</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Ciclo Tecnológico OT</div>
+          <div class="figure-value">100% / ≥ 90%</div>
+          <div class="figure-delta">Sanitización NIST SP 800-88 y desvío de relleno</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Equidad y Talento</div>
+          <div class="figure-value">50% · ≥ 80 h</div>
+          <div class="figure-delta">Paridad al Año 3 y formación anual por ingeniero</div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-label">Sociedad Digital Segura</div>
+          <div class="figure-value">250 h → 400 h</div>
+          <div class="figure-delta">Voluntariado técnico 2026 frente a meta 2027</div>
+        </div>
+      </div>
+
+      <!-- Índice de los 4 Temas Principales -->
+      <nav aria-label="Índice de temas de la Memoria de RSC" class="topic-index-grid">
+        <button type="button" class="topic-nav-btn" onclick="scrollToTopic('tema-1')">
+          <span class="index-num">TEMA 01</span>
+          <strong>Introducción y Perfil Económico</strong>
+          <span class="nav-sub">Identidad, materialidad GRI G3/AA1000, ROI y KPIs</span>
+        </button>
+        <button type="button" class="topic-nav-btn" onclick="scrollToTopic('tema-2')">
+          <span class="index-num">TEMA 02</span>
+          <strong>Pilar Ambiental y Ciclo Tecnológico</strong>
+          <span class="nav-sub">12 políticas P1–P12, ciclo en 7 etapas y metas RAEE</span>
+        </button>
+        <button type="button" class="topic-nav-btn" onclick="scrollToTopic('tema-3')">
+          <span class="index-num">TEMA 03</span>
+          <strong>Capital Humano y Diversidad</strong>
+          <span class="nav-sub">Bienestar, paridad, formación e inclusión bajo GRI</span>
+        </button>
+        <button type="button" class="topic-nav-btn" onclick="scrollToTopic('tema-4')">
+          <span class="index-num">TEMA 04</span>
+          <strong>Acción Comunitaria y Voluntariado</strong>
+          <span class="nav-sub">Programa 2026, donación a escuelas y metas 2027</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- TEMA 1: INTRODUCCIÓN Y PERFIL ECONÓMICO -->
+    <!-- ===================================================================== -->
+    <section id="tema-1" class="topic-section reveal-item" aria-labelledby="titulo-tema-1">
+      <!-- Encabezado visual estilizado inspirado en Subtitulos -->
+      <div class="topic-banner">
+        <svg class="topic-banner-bg" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="grid-t1" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--banner-line-soft)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1200" height="280" fill="url(#grid-t1)"/>
+          <path d="M 0 210 L 320 210 L 370 160 L 760 160 L 820 100 L 1200 100" fill="none" stroke="var(--banner-grid)" stroke-width="2"/>
+          <circle cx="370" cy="160" r="5" fill="var(--banner-grid-strong)"/>
+          <circle cx="820" cy="100" r="6" fill="var(--banner-grid-strong)"/>
+          <circle cx="1060" cy="100" r="46" fill="none" stroke="var(--banner-line)" stroke-width="1.5"/>
+          <circle cx="1060" cy="100" r="78" fill="none" stroke="var(--banner-line-soft)" stroke-width="1"/>
+        </svg>
+        <div class="topic-banner-content">
+          <div class="topic-banner-eyebrow">
+            <span class="dossier-pill">Tema 01</span>
+            <span class="banner-std">GRI G3 · AA1000 · Balanced Scorecard</span>
+          </div>
+          <h2 id="titulo-tema-1">Introducción y Perfil Económico</h2>
+          <p class="banner-deck">
+            Consolidación institucional de Bastión OT Consultores, S.A. desde Ciudad de Guatemala:
+            gobierno corporativo mixto, análisis de materialidad y generación de valor económico
+            al evitar detenciones críticas en planta.
+          </p>
+        </div>
+        <div class="topic-banner-metric">
+          <div class="metric-kicker">Propósito Central</div>
+          <div class="metric-big">0 Paradas</div>
+          <div class="metric-note">12 colaboradores internos · 2 unidades Staff · &gt;8 años de experiencia fundadora</div>
+        </div>
+      </div>
+
+      <div class="topic-gallery" role="group" aria-label="Imágenes de introducción y perfil económico">
+        <figure>
+          <img src="PerfilEconomico.jpg" alt="Ilustración del perfil económico de la organización" loading="lazy" decoding="async">
+          <figcaption>Perfil económico y generación de valor sostenible</figcaption>
+        </figure>
+        <figure>
+          <img src="Subtitulos.jpeg" alt="Imagen de apoyo visual de la memoria" loading="lazy" decoding="async">
+          <figcaption>Identidad visual de la memoria de responsabilidad social</figcaption>
+        </figure>
+      </div>
+
+      <!-- 1.1 Perfil Institucional + Ilustración Económica lateral -->
+      <div class="split-asymmetric">
+        <div>
+          <div class="sub-header-bar">
+            <h3 class="sub-title">Identidad Institucional y Modelo Organizativo Mixto</h3>
+            <span class="index-num">01.1</span>
+          </div>
+          <p>
+            <strong>Bastión OT Consultores, S.A.</strong> opera desde su sede formal en
+            <strong>Ciudad de Guatemala, Guatemala</strong>, actuando como centro estratégico para
+            Centroamérica y América Latina con proyección comercial hacia España. Como firma especializada
+            de nueva creación (0 años de operación independiente), reúne a un equipo fundador multidisciplinario
+            con <strong>más de 8 años de experiencia acumulada</strong> en automatización industrial,
+            redes OT, finanzas y dirección estratégica.
+          </p>
+
+          <div class="table-scroll" style="margin-top: var(--space-md);">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th>Atributo Corporativo</th>
+                  <th>Definición Consolidada</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Razón Social y Sede</strong></td>
+                  <td>Bastión OT Consultores, S.A. — Ciudad de Guatemala (cobertura regional y proyección a España).</td>
+                </tr>
+                <tr>
+                  <td><strong>Plantilla y Estructura</strong></td>
+                  <td><strong>12 colaboradores internos</strong> en plantilla y <strong>2 unidades externas de Staff</strong> (Legal/Regulatoria y Auditoría de Calidad OT).</td>
+                </tr>
+                <tr>
+                  <td><strong>Modelo Mixto (4 Direcciones)</strong></td>
+                  <td>Dirección General (<strong>CEO</strong>), Ciberseguridad y OT (<strong>CTO</strong>), Comercial y Marketing (<strong>CCO</strong>) y Administración y Finanzas (<strong>CFO</strong>).</td>
+                </tr>
+                <tr>
+                  <td><strong>Giro y Enfoque Técnico</strong></td>
+                  <td>Evaluación pasiva DPI no intrusiva, segmentación de redes industriales y <em>hardening</em> de PLCs, SCADA y HMIs bajo IEC 62443 y NIS2.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Ilustración vectorial temática: Perfil Económico y Valor OT -->
+        <aside class="visual-frame" aria-label="Diagrama ilustrativo del perfil económico y continuidad OT">
+          <svg viewBox="0 0 460 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flujo de protección financiera en planta OT">
+            <rect width="460" height="360" rx="6" class="svg-bg-stone"/>
+            <!-- Encabezado gráfico -->
+            <rect x="20" y="20" width="420" height="54" rx="4" class="svg-bg-slate"/>
+            <text x="36" y="44" font-size="11" font-weight="600" letter-spacing="1.2" class="svg-text-white">ARQUITECTURA DE VALOR ECONÓMICO OT</text>
+            <text x="36" y="61" font-size="10" fill="var(--banner-muted)" font-family="var(--font-label)">INSPECCIÓN PASIVA DPI · RETORNO DIRECTO (ROI)</text>
+
+            <!-- Tres pilares conectados -->
+            <rect x="20" y="94" width="198" height="106" rx="4" class="svg-bg-white svg-stroke-outline" stroke-width="1"/>
+            <rect x="20" y="94" width="198" height="4" class="svg-bg-gold"/>
+            <text x="34" y="120" font-size="10" font-weight="600" class="svg-text-muted">RIESGO DE PARADA</text>
+            <text x="34" y="146" font-size="20" font-weight="700" class="svg-text-ink">$50k–$300k</text>
+            <text x="34" y="166" font-size="11" class="svg-text-muted">por hora de downtime</text>
+            <text x="34" y="184" font-size="10" class="svg-text-gold">Ponemon / Dragos</text>
+
+            <rect x="242" y="94" width="198" height="106" rx="4" class="svg-bg-white svg-stroke-outline" stroke-width="1"/>
+            <rect x="242" y="94" width="198" height="4" class="svg-bg-pine"/>
+            <text x="256" y="120" font-size="10" font-weight="600" class="svg-text-muted">MODELO HÍBRIDO</text>
+            <text x="256" y="146" font-size="20" font-weight="700" class="svg-text-ink">Proyectos + ARR</text>
+            <text x="256" y="166" font-size="11" class="svg-text-muted">Hardening + Monitoreo 24/7</text>
+            <text x="256" y="184" font-size="10" class="svg-text-gold">Crecimiento ARR ≥ 35%</text>
+
+            <!-- Barra inferior de retorno social -->
+            <rect x="20" y="218" width="420" height="122" rx="4" class="svg-bg-white svg-stroke-outline" stroke-width="1"/>
+            <text x="36" y="244" font-size="11" font-weight="700" class="svg-text-ink">DISTRIBUCIÓN DEL VALOR COMPARTIDO</text>
+            <line x1="36" y1="254" x2="424" y2="254" class="svg-stroke-outline" stroke-width="1"/>
+
+            <rect x="36" y="270" width="122" height="52" rx="3" class="svg-bg-slate-soft"/>
+            <text x="46" y="290" font-size="15" font-weight="700" class="svg-text-ink">≥ 25%</text>
+            <text x="46" y="308" font-size="10" class="svg-text-muted">Margen EBIT</text>
+
+            <rect x="169" y="270" width="122" height="52" rx="3" class="svg-bg-pine-soft"/>
+            <text x="179" y="290" font-size="15" font-weight="700" class="svg-text-ink">≥ 20%</text>
+            <text x="179" y="308" font-size="10" class="svg-text-muted">Retorno ROCE</text>
+
+            <rect x="302" y="270" width="122" height="52" rx="3" class="svg-bg-amber-soft"/>
+            <text x="312" y="290" font-size="15" font-weight="700" class="svg-text-ink">1%–2%</text>
+            <text x="312" y="308" font-size="10" class="svg-text-muted">Utilidad a RSC</text>
+          </svg>
+          <div class="visual-caption">
+            Ilustración de Perfil Económico: Protección del flujo de caja industrial, recurrencia comercial (ARR) e inversión social directa (≥20 h/año de voluntariado por colaborador).
+          </div>
+        </aside>
+      </div>
+
+      <!-- Misión, Visión y 5 Valores Corporativos -->
+      <div class="split-balanced">
+        <div class="figure-card">
+          <span class="tag-badge secondary">Misión Corporativa</span>
+          <p style="margin-top: var(--space-sm);">
+            Brindar soluciones especializadas de ciberseguridad para infraestructuras industriales mediante
+            la evaluación, protección y fortalecimiento de redes, dispositivos y software OT, apoyándonos
+            en estándares internacionales, tecnologías de inspección no intrusiva y programas de formación
+            continua que aseguren la continuidad operativa y la protección de los procesos productivos.
+          </p>
+        </div>
+        <div class="figure-card">
+          <span class="tag-badge">Visión Corporativa</span>
+          <p style="margin-top: var(--space-sm);">
+            Consolidarnos como la firma referente en ciberseguridad industrial y configuración segura OT en
+            Guatemala, Centroamérica y América Latina —con proyección hacia España—, transformando la
+            protección de planta en una ventaja competitiva verificable, ética y libre de interrupciones.
+          </p>
+        </div>
+      </div>
+
+      <div>
+        <div class="sub-header-bar">
+          <h3 class="sub-title">Cinco Valores Corporativos Fundamentales</h3>
+          <span class="index-num">01.2</span>
+        </div>
+        <div class="values-grid">
+          <div class="value-pill-card">
+            <span class="index-num">01</span>
+            <h4 class="card-heading">Seguridad (Safety)</h4>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Integridad física de operarios, plantas y entorno antes que cualquier intervención.</p>
+          </div>
+          <div class="value-pill-card">
+            <span class="index-num">02</span>
+            <h4 class="card-heading">Disponibilidad</h4>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Inspección pasiva no intrusiva con cero paradas no planificadas.</p>
+          </div>
+          <div class="value-pill-card">
+            <span class="index-num">03</span>
+            <h4 class="card-heading">Excelencia Técnica</h4>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Rigor verificable bajo IEC 62443, NIS2 y guías NIST SP 800-88.</p>
+          </div>
+          <div class="value-pill-card">
+            <span class="index-num">04</span>
+            <h4 class="card-heading">Aprendizaje Continuo</h4>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Formación dual IT/OT, laboratorio de simulación y sesiones Feedforward.</p>
+          </div>
+          <div class="value-pill-card">
+            <span class="index-num">05</span>
+            <h4 class="card-heading">Integridad</h4>
+            <p style="font-size: 0.9rem; color: var(--on-surface-variant);">Independencia en auditorías, confidencialidad estricta y rendición de cuentas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.3 Grupos de Interés y Análisis de Materialidad (GRI G3 / AA1000) -->
+      <div class="split-asymmetric">
+        <div>
+          <div class="sub-header-bar">
+            <h3 class="sub-title">Mapeo de Grupos de Interés (Paso 2 RSC)</h3>
+            <span class="index-num">01.3</span>
+          </div>
+          <div class="table-scroll">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th>Grupo de Interés</th>
+                  <th>Involucramiento</th>
+                  <th>Expectativa Principal y Vía de Diálogo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Clientes Industriales</strong><br><span style="font-size:0.85rem;color:var(--on-surface-variant);">CTOs, Gerentes de Planta, CFOs</span></td>
+                  <td><span class="tag-badge positive">Muy Alto</span></td>
+                  <td>Cero paradas (<em>downtime</em>), seguridad física y ROI demostrable mediante reportes técnico-financieros y SLAs.</td>
+                </tr>
+                <tr>
+                  <td><strong>Plantilla Interna</strong><br><span style="font-size:0.85rem;color:var(--on-surface-variant);">12 colaboradores técnicos y adm.</span></td>
+                  <td><span class="tag-badge positive">Muy Alto</span></td>
+                  <td>Bienestar, paridad, capacitación continua e inclusión. Diálogo vía Feedforward y encuesta anónima anual.</td>
+                </tr>
+                <tr>
+                  <td><strong>Reguladores y Aseguradoras</strong></td>
+                  <td><span class="tag-badge secondary">Alto</span></td>
+                  <td>Cumplimiento local (Ac. Gub. 229-2014, Código de Trabajo, Dto. 135-96), IEC 62443 y Directiva NIS2.</td>
+                </tr>
+                <tr>
+                  <td><strong>Proveedores Tecnológicos</strong></td>
+                  <td><span class="tag-badge">Medio-Alto</span></td>
+                  <td>Hardware de grado industrial, transparencia en cadena de suministro y gestión responsable de vulnerabilidades.</td>
+                </tr>
+                <tr>
+                  <td><strong>Comunidad y Entorno</strong><br><span style="font-size:0.85rem;color:var(--on-surface-variant);">Guatemala y Región</span></td>
+                  <td><span class="tag-badge">Medio</span></td>
+                  <td>Transferencia de conocimiento en higiene cibernética a PYMEs, ética empresarial y voluntariado técnico.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="aside-box">
+          <div class="index-num">MATERIALIDAD GRI G3 &amp; AA1000</div>
+          <h3 class="sub-title" style="margin-top: var(--space-xs);">Cuatro Asuntos Materiales Prioritarios</h3>
+          <ol style="padding-left: 1.25rem; margin: 0; display: flex; flex-direction: column; gap: var(--space-sm);">
+            <li><strong>Continuidad operativa y prevención de pérdidas:</strong> Evitar detenciones en infraestructuras críticas mediante diagnósticos pasivos no intrusivos.</li>
+            <li><strong>Integridad ética y transparencia en auditorías:</strong> Independencia técnica y confidencialidad estricta al evaluar redes industriales.</li>
+            <li><strong>Capacitación dual (IT/OT) y retorno comunitario:</strong> Cierre de la brecha de talento en Guatemala y América Latina y transferencia a PYMEs.</li>
+            <li><strong>Cuidado del equipo:</strong> Bienestar laboral, paridad de género, formación continua e inclusión para sostener la promesa de cero paradas.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- 1.4 Simulador Interactivo de Protección Financiera (ROI de Continuidad OT) -->
+      <div class="figure-card" aria-labelledby="titulo-simulador-roi">
+        <div class="sub-header-bar">
+          <div>
+            <span class="index-num">HERRAMIENTA INTERACTIVA · IMPACTO ECONÓMICO DIRECTO</span>
+            <h3 id="titulo-simulador-roi" class="sub-title" style="margin-top: var(--space-xs);">Simulador de Valor Protegido ante Paradas No Planificadas</h3>
+          </div>
+          <span class="tag-badge secondary">Referencia Ponemon / Dragos</span>
+        </div>
+        <p style="font-size: 0.95rem; color: var(--on-surface-variant);">
+          Ajusta el costo por hora de detención industrial (US$ 50,000 a US$ 300,000/h) y las horas de parada evitadas gracias a la auditoría pasiva y el <em>hardening</em> sin interrupciones:
+        </p>
+
+        <div class="filter-row" role="group" aria-label="Escenarios sectoriales predefinidos">
+          <button type="button" class="btn-preset is-active" onclick="applyRoiPreset(75000, 6, this)">Manufactura (US$ 75k/h · 6h)</button>
+          <button type="button" class="btn-preset" onclick="applyRoiPreset(180000, 8, this)">Energía y Utilities (US$ 180k/h · 8h)</button>
+          <button type="button" class="btn-preset" onclick="applyRoiPreset(260000, 10, this)">Farmacéutica (US$ 260k/h · 10h)</button>
+        </div>
+
+        <div class="split-balanced" style="margin-top: var(--space-md);">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="control-group">
+              <label for="input-downtime-cost" class="control-label">Costo de parada por hora (USD)</label>
+              <div class="control-row">
+                <input type="range" id="slider-downtime-cost" min="50000" max="300000" step="5000" value="75000" oninput="syncDowntimeFromSlider(this.value)">
+                <input type="number" id="input-downtime-cost" min="50000" max="300000" step="5000" value="75000" oninput="syncDowntimeFromNumber(this.value)">
+              </div>
+            </div>
+            <div class="control-group">
+              <label for="input-downtime-hours" class="control-label">Duración de incidente evitado (horas)</label>
+              <div class="control-row">
+                <input type="range" id="slider-downtime-hours" min="1" max="24" step="1" value="6" oninput="syncHoursFromSlider(this.value)">
+                <input type="number" id="input-downtime-hours" min="1" max="24" step="1" value="6" oninput="syncHoursFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div class="card-grid" style="gap: var(--space-md);">
+            <div class="aside-box" style="margin: 0;">
+              <div class="figure-label">Pérdida Industrial Evitada</div>
+              <div id="roi-avoided-loss" class="figure-value" style="color: var(--secondary);">US$ 450,000</div>
+              <div class="figure-delta">Flujo de caja protegido para el cliente</div>
+            </div>
+            <div class="aside-box" style="margin: 0;">
+              <div class="figure-label">Estándar de Respuesta Bastión OT</div>
+              <div class="figure-value">&lt; 2 h SLA</div>
+              <div class="figure-delta">Remediación MTTR &lt; 4 h · 0 paradas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.5 Matriz de KPIs Económicos y de RSC -->
+      <div>
+        <div class="sub-header-bar">
+          <h3 class="sub-title">Matriz Integrada de KPIs Económicos, Operativos y de RSC</h3>
+          <span class="index-num">01.4</span>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filtrar KPIs por perspectiva">
+          <button type="button" class="btn-filter is-active" onclick="filterKpiTable('all', this)">Todos (9)</button>
+          <button type="button" class="btn-filter" onclick="filterKpiTable('Financiera', this)">Financiera (BSC)</button>
+          <button type="button" class="btn-filter" onclick="filterKpiTable('Clientes', this)">Clientes y Operación</button>
+          <button type="button" class="btn-filter" onclick="filterKpiTable('RSC', this)">Comunidad e Inversión RSC</button>
+        </div>
+        <div class="table-scroll">
+          <table class="editorial-table" id="kpi-econ-table">
+            <thead>
+              <tr>
+                <th>Perspectiva</th>
+                <th>Indicador Clave (KPI)</th>
+                <th>Medición y Aplicación</th>
+                <th>Meta Objetivo</th>
+                <th>Responsable</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-kpi-cat="Financiera">
+                <td><span class="tag-badge secondary">Financiera</span></td>
+                <td><strong>Margen EBIT Operativo</strong></td>
+                <td>Rentabilidad operativa sobre ventas mediante estandarización y automatización de reportes.</td>
+                <td class="num-cell">≥ 25%</td>
+                <td>CFO</td>
+              </tr>
+              <tr data-kpi-cat="Financiera">
+                <td><span class="tag-badge secondary">Financiera</span></td>
+                <td><strong>Crecimiento de Ingresos Recurrentes (ARR)</strong></td>
+                <td>Expansión anual de contratos de monitoreo activo OT 24/7.</td>
+                <td class="num-cell">≥ 35%</td>
+                <td>CFO / CCO</td>
+              </tr>
+              <tr data-kpi-cat="Financiera">
+                <td><span class="tag-badge secondary">Financiera</span></td>
+                <td><strong>Retorno sobre Capital Empleado (ROCE)</strong></td>
+                <td>Eficiencia de capital invertido en laboratorio, licencias y talento especializado.</td>
+                <td class="num-cell">≥ 20%</td>
+                <td>CFO / CCO</td>
+              </tr>
+              <tr data-kpi-cat="Financiera">
+                <td><span class="tag-badge secondary">Financiera</span></td>
+                <td><strong>Ingresos por Servicios Premium OT</strong></td>
+                <td>Participación de segmentación, <em>hardening</em>, madurez y cumplimiento normativo.</td>
+                <td class="num-cell">≥ 60%</td>
+                <td>CFO / CCO</td>
+              </tr>
+              <tr data-kpi-cat="Financiera">
+                <td><span class="tag-badge secondary">Financiera</span></td>
+                <td><strong>Flujo de Caja Operativo</strong></td>
+                <td>Liquidez positiva sostenida que financia operación e inversión social.</td>
+                <td class="num-cell">Positivo (+)</td>
+                <td>CFO</td>
+              </tr>
+              <tr data-kpi-cat="Clientes">
+                <td><span class="tag-badge positive">Clientes</span></td>
+                <td><strong>Continuidad Operativa sin Downtime</strong></td>
+                <td>Auditorías DPI no intrusivas y configuraciones con cero paradas atribuibles.</td>
+                <td class="num-cell">100% (0 paradas)</td>
+                <td>CTO</td>
+              </tr>
+              <tr data-kpi-cat="Clientes">
+                <td><span class="tag-badge positive">Clientes</span></td>
+                <td><strong>Cumplimiento SLA y Remediación</strong></td>
+                <td>Tiempo de respuesta a incidentes (&lt; 2 h) y tiempo medio de remediación MTTR (&lt; 4 h).</td>
+                <td class="num-cell">&lt; 2 h / &lt; 4 h</td>
+                <td>CTO</td>
+              </tr>
+              <tr data-kpi-cat="Clientes">
+                <td><span class="tag-badge positive">Clientes</span></td>
+                <td><strong>Satisfacción (NPS) y Renovación</strong></td>
+                <td>Lealtad industrial B2B y tasa de renovación anual de contratos de monitoreo.</td>
+                <td class="num-cell">NPS ≥ 70 · ≥ 85%</td>
+                <td>CCO</td>
+              </tr>
+              <tr data-kpi-cat="RSC">
+                <td><span class="tag-badge">Comunidad RSC</span></td>
+                <td><strong>Inversión Social y Ética</strong></td>
+                <td>Excedentes a alfabetización digital y horas anuales de voluntariado técnico por empleado.</td>
+                <td class="num-cell">1%–2% · ≥ 20 h/año</td>
+                <td>CEO / CCO</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TEMA 2: PILAR AMBIENTAL Y CICLO TECNOLÓGICO -->
+    <!-- ===================================================================== -->
+    <section id="tema-2" class="topic-section reveal-item" aria-labelledby="titulo-tema-2">
+      <!-- Encabezado visual estilizado -->
+      <div class="topic-banner">
+        <svg class="topic-banner-bg" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="grid-t2" width="36" height="36" patternUnits="userSpaceOnUse">
+              <circle cx="18" cy="18" r="1.2" fill="var(--banner-line)"/>
+            </pattern>
+          </defs>
+          <rect width="1200" height="280" fill="url(#grid-t2)"/>
+          <path d="M 880 140 A 90 90 0 1 1 970 230" fill="none" stroke="var(--banner-grid)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <path d="M 970 50 A 90 90 0 0 1 1060 140" fill="none" stroke="var(--banner-pine)" stroke-width="3"/>
+          <rect x="920" y="95" width="90" height="90" rx="6" fill="none" stroke="var(--banner-line)" stroke-width="1.5"/>
+        </svg>
+        <div class="topic-banner-content">
+          <div class="topic-banner-eyebrow">
+            <span class="dossier-pill">Tema 02</span>
+            <span class="banner-std">NIST SP 800-88 · Convenio de Basilea · RAEE</span>
+          </div>
+          <h2 id="titulo-tema-2">Pilar Ambiental y Ciclo Tecnológico</h2>
+          <p class="banner-deck">
+            Gestión segura, trazable y ambientalmente responsable del hardware OT al final de su vida útil:
+            12 políticas operativas (P1–P12), ciclo circular en 7 etapas y tolerancia cero a fugas de datos o paradas de planta.
+          </p>
+        </div>
+        <div class="topic-banner-metric">
+          <div class="metric-kicker">Seguridad + Circularidad</div>
+          <div class="metric-big">100% Sanitizado</div>
+          <div class="metric-note">≥ 90% desvío de relleno sanitario · ≥ 20% reutilización en laboratorio</div>
+        </div>
+      </div>
+
+      <div class="topic-gallery" role="group" aria-label="Imágenes del pilar ambiental y ciclo tecnológico">
+        <figure>
+          <img src="Ambiental.jpg" alt="Ilustración del compromiso ambiental" loading="lazy" decoding="async">
+          <figcaption>Compromiso ambiental y gestión responsable</figcaption>
+        </figure>
+        <figure>
+          <img src="Ambiental2.jpg" alt="Ilustración de prácticas de sostenibilidad ambiental" loading="lazy" decoding="async">
+          <figcaption>Sostenibilidad y circularidad de recursos</figcaption>
+        </figure>
+        <figure>
+          <img src="Tecnologia.jpg" alt="Ilustración de tecnología de operación industrial" loading="lazy" decoding="async">
+          <figcaption>Tecnología de Operación (OT) y ciclo de vida del hardware</figcaption>
+        </figure>
+      </div>
+
+      <!-- 2.1 Alcance e Ilustraciones Ambientales y Tecnológicas OT -->
+      <div class="split-balanced">
+        <div class="visual-frame">
+          <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Economía circular y gestión responsable de residuos electrónicos OT">
+            <rect width="500" height="300" rx="6" class="svg-bg-stone"/>
+            <rect x="20" y="20" width="460" height="44" rx="4" class="svg-bg-pine"/>
+            <text x="36" y="47" font-size="11" font-weight="700" letter-spacing="1" class="svg-text-white">JERARQUÍA AMBIENTAL Y GESTIÓN RAEE (P3, P7–P9)</text>
+
+            <!-- 5 niveles de jerarquía -->
+            <rect x="20" y="80" width="460" height="34" rx="3" class="svg-bg-pine-soft svg-stroke-pine" stroke-width="1"/>
+            <text x="34" y="101" font-size="12" font-weight="700" class="svg-text-ink">1. Extender vida útil — Mantenimiento preventivo y actualización</text>
+
+            <rect x="20" y="122" width="420" height="34" rx="3" class="svg-bg-slate-soft svg-stroke-slate" stroke-width="1"/>
+            <text x="34" y="143" font-size="12" font-weight="700" class="svg-text-ink">2. Reutilizar internamente — Laboratorio SCADA y capacitación (≥ 20%)</text>
+
+            <rect x="20" y="164" width="380" height="34" rx="3" class="svg-bg-white svg-stroke-outline" stroke-width="1"/>
+            <text x="34" y="185" font-size="12" font-weight="600" class="svg-text-ink">3. Reacondicionar — Equipos validados sin firmware vulnerable</text>
+
+            <rect x="20" y="206" width="340" height="34" rx="3" class="svg-bg-amber-soft svg-stroke-gold" stroke-width="1"/>
+            <text x="34" y="227" font-size="12" font-weight="600" class="svg-text-ink">4. Reciclar — Gestor autorizado y separación de peligrosos (100%)</text>
+
+            <rect x="20" y="248" width="260" height="34" rx="3" class="svg-bg-white svg-stroke-outline" stroke-width="1"/>
+            <text x="34" y="269" font-size="11" font-weight="600" class="svg-text-muted">5. Disposición final — Último recurso normado</text>
+          </svg>
+          <div class="visual-caption">
+            Pilar Ambiental (Políticas P3, P7, P8 y P9): Prioridad a la extensión de vida útil, reutilización en laboratorio y prohibición de exportación irregular bajo el Convenio de Basilea.
+          </div>
+        </div>
+
+        <div class="visual-frame">
+          <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ecosistema de Tecnología de Operación OT y puntos de control DPI">
+            <rect width="500" height="300" rx="6" class="svg-bg-stone"/>
+            <rect x="20" y="20" width="460" height="44" rx="4" class="svg-bg-slate"/>
+            <text x="36" y="47" font-size="11" font-weight="700" letter-spacing="1" class="svg-text-white">ALCANCE DE HARDWARE OT &amp; LABORATORIO PROPIO</text>
+
+            <!-- Nodos OT -->
+            <rect x="24" y="84" width="136" height="84" rx="4" class="svg-bg-white svg-stroke-slate" stroke-width="1.5"/>
+            <text x="36" y="108" font-size="11" font-weight="700" class="svg-text-ink">Nivel Campo / Control</text>
+            <text x="36" y="128" font-size="11" class="svg-text-muted">PLC · RTU · Sensores</text>
+            <text x="36" y="148" font-size="10" class="svg-text-gold">Lógica de control crítica</text>
+
+            <rect x="182" y="84" width="136" height="84" rx="4" class="svg-bg-white svg-stroke-slate" stroke-width="1.5"/>
+            <text x="194" y="108" font-size="11" font-weight="700" class="svg-text-ink">Supervisión Planta</text>
+            <text x="194" y="128" font-size="11" class="svg-text-muted">HMI · Servidores SCADA</text>
+            <text x="194" y="148" font-size="10" class="svg-text-gold">Ventanas aprobadas</text>
+
+            <rect x="340" y="84" width="136" height="84" rx="4" class="svg-bg-white svg-stroke-slate" stroke-width="1.5"/>
+            <text x="352" y="108" font-size="11" font-weight="700" class="svg-text-ink">Red e Inspección</text>
+            <text x="352" y="128" font-size="11" class="svg-text-muted">Switches · Firewalls · DPI</text>
+            <text x="352" y="148" font-size="10" class="svg-text-gold">Captura pasiva 0 paradas</text>
+
+            <!-- Barra de sanitización -->
+            <line x1="92" y1="168" x2="92" y2="196" class="svg-stroke-slate" stroke-width="1.5"/>
+            <line x1="250" y1="168" x2="250" y2="196" class="svg-stroke-slate" stroke-width="1.5"/>
+            <line x1="408" y1="168" x2="408" y2="196" class="svg-stroke-slate" stroke-width="1.5"/>
+
+            <rect x="24" y="196" width="452" height="84" rx="4" class="svg-bg-white svg-stroke-gold" stroke-width="1.5"/>
+            <rect x="24" y="196" width="452" height="5" class="svg-bg-gold"/>
+            <text x="40" y="224" font-size="12" font-weight="700" class="svg-text-ink">BORRADO VERIFICABLE &amp; CADENA DE CUSTODIA (NIST SP 800-88)</text>
+            <text x="40" y="246" font-size="11" class="svg-text-muted">• Eliminación irrecuperable de credenciales, configuraciones y lógica PLC.</text>
+            <text x="40" y="264" font-size="11" class="svg-text-muted">• Certificado por equipo enlazado al inventario OT para auditores y aseguradoras.</text>
+          </svg>
+          <div class="visual-caption">
+            Tecnología OT: Cubre equipos propios de laboratorio, estaciones de ingeniería y puntos DPI, así como hardware del cliente retirado bajo autorización escrita (P6).
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 Explorador Interactivo del Ciclo de Vida en 7 Etapas -->
+      <div class="figure-card">
+        <div class="sub-header-bar">
+          <div>
+            <span class="index-num">EXPLORADOR DE PROCESO · HITO AMBIENTAL</span>
+            <h3 class="sub-title" style="margin-top: var(--space-xs);">Ciclo de Vida del Hardware OT en 7 Etapas</h3>
+          </div>
+          <span class="tag-badge positive">Bifurcación Circular en Etapa 3</span>
+        </div>
+        <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin-bottom: var(--space-md);">
+          Selecciona cada etapa para revisar sus acciones clave, responsables y controles de seguridad. Si en la etapa 3 el equipo es apto para reutilizarse, retorna al laboratorio en lugar de pasar a reciclaje:
+        </p>
+
+        <div class="lifecycle-steps" role="tablist" aria-label="Etapas del ciclo de vida del hardware OT">
+          <button type="button" class="stage-btn is-active" onclick="selectLifecycleStage(0, this)" role="tab" aria-selected="true">
+            <span class="stage-num">ETAPA 01</span>
+            <span class="stage-name">Adquisición</span>
+          </button>
+          <button type="button" class="stage-btn" onclick="selectLifecycleStage(1, this)" role="tab" aria-selected="false">
+            <span class="stage-num">ETAPA 02</span>
+            <span class="stage-name">Uso y mantenimiento</span>
+          </button>
+          <button type="button" class="stage-btn" onclick="selectLifecycleStage(2, this)" role="tab" aria-selected="false">
+            <span class="stage-num">ETAPA 03</span>
+            <span class="stage-name">Evaluación al retiro</span>
+          </button>
+          <button type="button" class="stage-btn" onclick="selectLifecycleStage(3, this)" role="tab" aria-selected="false">
+            <span class="stage-num">ETAPA 04</span>
+            <span class="stage-name">Retiro seguro</span>
+          </button>
+          <button type="button" class="stage-btn" onclick="selectLifecycleStage(4, this)" role="tab" aria-selected="false">
+            <span class="stage-num">ETAPA 05</span>
+            <span class="stage-name">Sanitización</span>
+          </button>
+          <button type="button" class="stage-btn" onclick="selectLifecycleStage(5, this)" role="tab" aria-selected="false">
+            <span class="stage-num">ETAPA 06</span>
+            <span class="stage-name">Reciclaje o disposición</span>
+          </button>
+          <button type="button" class="stage-btn" onclick="selectLifecycleStage(6, this)" role="tab" aria-selected="false">
+            <span class="stage-num">ETAPA 07</span>
+            <span class="stage-name">Cierre y reporte</span>
+          </button>
+        </div>
+
+        <div id="lifecycle-detail" class="aside-box" style="margin-top: var(--space-sm);">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+            <span id="stage-badge" class="dossier-pill">Etapa 1 de 7</span>
+            <span id="stage-owner" class="tag-badge secondary">Responsable: CTO / CFO</span>
+          </div>
+          <h4 id="stage-title" class="sub-title" style="margin-bottom: var(--space-xs);">1. Adquisición</h4>
+          <p id="stage-desc" style="margin-bottom: var(--space-sm);">Criterios de compra responsable, cláusulas de recompra o retiro con proveedores y alta en el inventario de activos OT.</p>
+          <div id="stage-evidence" class="figure-label">Política vinculada: P10 (Compras responsables) y P5 (Trazabilidad desde el alta).</div>
+        </div>
+      </div>
+
+      <!-- 2.3 Las 12 Políticas de Reciclaje de Hardware OT (P1-P12) -->
+      <div>
+        <div class="sub-header-bar">
+          <h3 class="sub-title">Las 12 Políticas de Reciclaje y Gestión de Hardware OT (P1–P12)</h3>
+          <span class="index-num">02.2</span>
+        </div>
+
+        <div class="filter-row" role="group" aria-label="Filtrar políticas P1 a P12">
+          <button type="button" class="btn-filter is-active" onclick="filterPolicies('all', this)">Todas (12)</button>
+          <button type="button" class="btn-filter" onclick="filterPolicies('seguridad', this)">Seguridad y Continuidad (P1, P2, P5, P6)</button>
+          <button type="button" class="btn-filter" onclick="filterPolicies('circularidad', this)">Circularidad y Compras (P3, P4, P10)</button>
+          <button type="button" class="btn-filter" onclick="filterPolicies('cumplimiento', this)">Cumplimiento y Mejora (P7–P9, P11, P12)</button>
+        </div>
+
+        <div class="policies-grid" id="policies-container">
+          <article class="policy-card" data-policy-cat="seguridad">
+            <div class="policy-head"><span class="index-num">P1</span><span class="tag-badge secondary">Seguridad</span></div>
+            <h4 class="card-heading">Seguridad primero</h4>
+            <p style="font-size: 0.9rem;">Ningún equipo sale de control sin sanitización verificada según <strong>NIST SP 800-88</strong> y certificado por equipo.</p>
+          </article>
+          <article class="policy-card" data-policy-cat="seguridad">
+            <div class="policy-head"><span class="index-num">P2</span><span class="tag-badge secondary">Continuidad</span></div>
+            <h4 class="card-heading">Disponibilidad y seguridad física</h4>
+            <p style="font-size: 0.9rem;">Prohibido desconectar sin plan de cambios, ventana aprobada y contingencia. La política ambiental nunca justifica una parada.</p>
+          </article>
+          <article class="policy-card" data-policy-cat="circularidad">
+            <div class="policy-head"><span class="index-num">P3</span><span class="tag-badge positive">Circularidad</span></div>
+            <h4 class="card-heading">Jerarquía de gestión</h4>
+            <p style="font-size: 0.9rem;">Orden obligatorio: 1) extender vida útil, 2) reutilizar, 3) reacondicionar, 4) reciclar con gestor autorizado, 5) desechar.</p>
+          </article>
+          <article class="policy-card" data-policy-cat="circularidad">
+            <div class="policy-head"><span class="index-num">P4</span><span class="tag-badge positive">Circularidad</span></div>
+            <h4 class="card-heading">Reutilización con límites</h4>
+            <p style="font-size: 0.9rem;">Solo a laboratorio o capacitación tras sanitizar; nunca en funciones críticas de seguridad ni con firmware obsoleto.</p>
+          </article>
+          <article class="policy-card" data-policy-cat="seguridad">
+            <div class="policy-head"><span class="index-num">P5</span><span class="tag-badge secondary">Trazabilidad</span></div>
+            <h4 class="card-heading">Trazabilidad total</h4>
+            <p style="font-size: 0.9rem;">Registro con ID, ubicación, responsable, fecha, sanitización y destino final enlazado al inventario de auditoría pasiva.</p>
+          </article>
+          <article class="policy-card" data-policy-cat="seguridad">
+            <div class="policy-head"><span class="index-num">P6</span><span class="tag-badge secondary">Propiedad</span></div>
+            <h4 class="card-heading">Propiedad y autorización del cliente</h4>
+            <p style="font-size: 0.9rem;">Hardware del cliente se retira solo con autorización escrita; contrato define propiedad, devolución y confidencialidad.</p>
+          </article>
+          <article class="policy-card" data-policy-cat="cumplimiento">
+            <div class="policy-head"><span class="index-num">P7</span><span class="tag-badge">Cumplimiento</span></div>
+            <h4 class="card-heading">Gestores autorizados</h4>
+            <p style="font-size: 0.9rem;">Solo recicladores y transportistas con licencia ambiental vigente, exigiendo comprobante de recepción y destino final.</p>
+          </article>
+          <article class="policy-card" data-policy-cat="cumplimiento">
+            <div class="policy-head"><span class="index-num">P8</span><span class="tag-badge">Peligrosos</span></div>
+            <h4 class="card-heading">Manejo de materiales peligrosos</h4>
+            <p style="font-size: 0.9rem;">Baterías, condensadores y componentes peligrosos se separan y transportan según normativa; prohibida la incineración.</p>
+          </article>
+          <article class="policy-card" data-policy-cat="cumplimiento">
+            <div class="policy-head"><span class="index-num">P9</span><span class="tag-badge">Normativa</span></div>
+            <h4 class="card-heading">Sin exportación irregular</h4>
+            <p style="font-size: 0.9rem;">Prohibido enviar RAEE sin autorización de las autoridades, cumpliendo el <strong>Convenio de Basilea</strong> y leyes locales.</p>
+          </article>
+          <article class="policy-card" data-policy-cat="circularidad">
+            <div class="policy-head"><span class="index-num">P10</span><span class="tag-badge positive">Compras</span></div>
+            <h4 class="card-heading">Compras responsables</h4>
+            <p style="font-size: 0.9rem;">Se valora vida útil, reparabilidad, eficiencia energética, repuestos y cláusulas de recompra o retiro del fabricante.</p>
+          </article>
+          <article class="policy-card" data-policy-cat="cumplimiento">
+            <div class="policy-head"><span class="index-num">P11</span><span class="tag-badge">Talento</span></div>
+            <h4 class="card-heading">Capacitación obligatoria</h4>
+            <p style="font-size: 0.9rem;">Todo el personal recibe formación en sanitización, seguridad física, manejo RAEE y confidencialidad antes de intervenir.</p>
+          </article>
+          <article class="policy-card" data-policy-cat="cumplimiento">
+            <div class="policy-head"><span class="index-num">P12</span><span class="tag-badge">Mejora</span></div>
+            <h4 class="card-heading">Medición y mejora continua</h4>
+            <p style="font-size: 0.9rem;">Revisión trimestral de los 8 indicadores ambientales para la Memoria de RSC y registro de lecciones aprendidas por proyecto.</p>
+          </article>
+        </div>
+      </div>
+
+      <!-- 2.4 Ocho Indicadores Ambientales y Plan de Implementación a 4 Meses -->
+      <div class="split-asymmetric">
+        <div>
+          <div class="sub-header-bar">
+            <h3 class="sub-title">8 Indicadores y Metas del Pilar Ambiental</h3>
+            <span class="index-num">02.3</span>
+          </div>
+          <div class="table-scroll">
+            <table class="editorial-table">
+              <thead>
+                <tr>
+                  <th>Indicador Ambiental</th>
+                  <th>Fórmula de Control</th>
+                  <th>Meta Esperada</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Sanitización certificada</strong></td>
+                  <td>Equipos con certificado / Equipos retirados</td>
+                  <td class="num-cell"><span class="tag-badge positive">100%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Retiros sin parada de planta</strong></td>
+                  <td>Retiros sin parada atribuible / Retiros totales</td>
+                  <td class="num-cell"><span class="tag-badge positive">100%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Trazabilidad completa</strong></td>
+                  <td>Equipos con custodia y destino final / Retirados</td>
+                  <td class="num-cell"><span class="tag-badge positive">100%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Desvío de relleno sanitario</strong></td>
+                  <td>(Kg reutilizados + Kg reciclados) / Kg totales</td>
+                  <td class="num-cell"><span class="tag-badge secondary">≥ 90%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Reutilización interna</strong></td>
+                  <td>Equipos a laboratorio o capacitación / Retirados</td>
+                  <td class="num-cell"><span class="tag-badge">≥ 20%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Gestión con gestores autorizados</strong></td>
+                  <td>Kg entregados con licencia vigente / Kg totales</td>
+                  <td class="num-cell"><span class="tag-badge positive">100%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Personal formado en la política</strong></td>
+                  <td>Personal capacitado / Personal que manipula</td>
+                  <td class="num-cell"><span class="tag-badge positive">100%</span></td>
+                </tr>
+                <tr>
+                  <td><strong>Costo neto de disposición</strong></td>
+                  <td>(Costo reciclaje − Valor recuperado) / Equipos</td>
+                  <td class="num-cell"><span class="tag-badge secondary">Decreciente</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="aside-box">
+            <div class="index-num">DESPLIEGUE PROGRESIVO</div>
+            <h3 class="sub-title" style="margin-top: var(--space-xs);">Plan de Implementación a 4 Meses</h3>
+            <div style="display: flex; flex-direction: column; gap: var(--space-sm); margin-top: var(--space-sm);">
+              <div>
+                <span class="tag-badge secondary">Mes 1</span>
+                <p style="font-size: 0.9rem; margin-top: var(--space-xs);">Aprobación por el CEO, designación de responsables y levantamiento del inventario de hardware propio.</p>
+              </div>
+              <div>
+                <span class="tag-badge secondary">Mes 2</span>
+                <p style="font-size: 0.9rem; margin-top: var(--space-xs);">Contratación de gestores autorizados; definición de plantilla de certificado de sanitización y registro de custodia.</p>
+              </div>
+              <div>
+                <span class="tag-badge secondary">Mes 3</span>
+                <p style="font-size: 0.9rem; margin-top: var(--space-xs);">Capacitación integral del personal y prueba piloto del procedimiento en el laboratorio OT.</p>
+              </div>
+              <div>
+                <span class="tag-badge positive">Mes 4+</span>
+                <p style="font-size: 0.9rem; margin-top: var(--space-xs);">Aplicación en proyectos de clientes, revisión trimestral de indicadores y comité de mejora de procesos.</p>
+              </div>
+            </div>
+          </div>
+
+          <details class="methodology-drawer">
+            <summary>
+              <span>Ver Roles (6) y Matriz de Riesgos y Mitigación (5)</span>
+              <span class="index-num">+ DESPLEGAR</span>
+            </summary>
+            <div style="margin-top: var(--space-md); font-size: 0.9rem;">
+              <p><strong>Roles clave:</strong> <strong>CEO</strong> (aprueba y reporta en Memoria RSC), <strong>CTO</strong> (ejecuta retiro, sanitización y validación en laboratorio), <strong>CFO</strong> (presupuesta, controla recuperación de valor y contrata gestores), <strong>CCO</strong> (acuerda propiedad con clientes), <strong>RRHH</strong> (planifica capacitación) y <strong>Técnicos e Ingenieros</strong> (registran custodia).</p>
+              <p style="margin-top: var(--space-sm);"><strong>Mitigación de riesgos críticos:</strong> Fuga de datos → sanitización certificada previa; parada de producción → ventanas aprobadas y validación en laboratorio; disposición irregular → auditoría y licencia vigente; falta de datos → registro único enlazado al inventario OT; sobrecostos → reutilización y cláusulas de recompra.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TEMA 3: CAPITAL HUMANO Y DIVERSIDAD -->
+    <!-- ===================================================================== -->
+    <section id="tema-3" class="topic-section reveal-item" aria-labelledby="titulo-tema-3">
+      <!-- Encabezado visual estilizado -->
+      <div class="topic-banner">
+        <svg class="topic-banner-bg" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="grid-t3" width="48" height="48" patternUnits="userSpaceOnUse">
+              <path d="M 0 48 L 48 0" fill="none" stroke="var(--banner-line-soft)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1200" height="280" fill="url(#grid-t3)"/>
+          <circle cx="940" cy="140" r="36" fill="none" stroke="var(--banner-grid)" stroke-width="2"/>
+          <circle cx="988" cy="140" r="36" fill="none" stroke="var(--banner-line)" stroke-width="2"/>
+          <circle cx="1036" cy="140" r="36" fill="none" stroke="var(--banner-pine)" stroke-width="2"/>
+        </svg>
+        <div class="topic-banner-content">
+          <div class="topic-banner-eyebrow">
+            <span class="dossier-pill">Tema 03</span>
+            <span class="banner-std">GRI 401 · GRI 403 · GRI 404 · GRI 405</span>
+          </div>
+          <h2 id="titulo-tema-3">Capital Humano y Diversidad</h2>
+          <p class="banner-deck">
+            Nuestro servicio lo prestan personas que protegen plantas críticas sin margen de error.
+            Establecemos metas progresivas a 3 años en bienestar, paridad de género, formación técnica
+            e inclusión de personas con discapacidad.
+          </p>
+        </div>
+        <div class="topic-banner-metric">
+          <div class="metric-kicker">Principio Rector</div>
+          <div class="metric-big">0 Accidentes</div>
+          <div class="metric-note">Ninguna meta de servicio se cumple a costa de la salud del equipo</div>
+        </div>
+      </div>
+
+      <div class="topic-gallery" role="group" aria-label="Ilustraciones de capital humano y diversidad">
+        <figure>
+          <img src="CapitalHumano.svg" alt="Equipo diverso colaborando en un entorno de trabajo" loading="lazy" decoding="async">
+          <figcaption>Colaboración, bienestar y diversidad del equipo</figcaption>
+        </figure>
+        <figure>
+          <img src="CapitalHumano1.svg" alt="Personas desarrollando habilidades y aprendiendo en equipo" loading="lazy" decoding="async">
+          <figcaption>Formación continua, crecimiento e inclusión</figcaption>
+        </figure>
+      </div>
+
+      <!-- 3.1 Fundamento y Trayectoria GRI Año 1 -> Año 3 -->
+      <div class="split-asymmetric">
+        <div class="figure-card">
+          <div class="sub-header-bar">
+            <div>
+              <span class="index-num">EVOLUCIÓN DE METAS GRI (AÑO 1 → AÑO 3)</span>
+              <h3 class="sub-title" style="margin-top: var(--space-xs);">Progreso Cuantitativo del Eje Empleados</h3>
+            </div>
+          </div>
+          <div class="filter-row" role="group" aria-label="Cambiar vista del gráfico de capital humano">
+            <button type="button" class="btn-filter is-active" onclick="updateHumanChart('equidad', this)">Paridad e Inclusión (%)</button>
+            <button type="button" class="btn-filter" onclick="updateHumanChart('bienestar', this)">Bienestar y Certificación (%)</button>
+          </div>
+          <div class="chart-box">
+            <canvas id="humanCapitalChart" aria-label="Gráfico de evolución de metas de capital humano Año 1 a Año 3"></canvas>
+          </div>
+          <p style="font-size: 0.875rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+            Nota metodológica: Al encontrarse Bastión OT Consultores, S.A. en fase de lanzamiento, los valores representan compromisos verificables desde la línea base del Año 1 hasta el Año 3 bajo cumplimiento de Acuerdo Gubernativo 229-2014, Código de Trabajo y Decreto 135-96 de Guatemala.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="aside-box">
+            <div class="index-num">DIÁLOGO Y COACHING</div>
+            <h3 class="sub-title" style="margin-top: var(--space-xs);">Cultura de Feedforward y Clima IT/OT</h3>
+            <p style="font-size: 0.9375rem;">
+              Frente a la fricción histórica entre equipos IT y OT y la escasez regional de talento técnico,
+              articulamos el desarrollo humano mediante sesiones de <strong>Feedforward</strong> (sugerencias
+              constructivas orientadas al futuro sin juicios sobre el pasado), planes de carrera certificados
+              y encuesta anónima anual con meta de satisfacción <strong>≥ 4.2 / 5.0</strong>.
+            </p>
+          </div>
+
+          <div class="visual-frame">
+            <svg viewBox="0 0 460 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cuatro compromisos base del capital humano">
+              <rect width="460" height="220" rx="6" class="svg-bg-stone"/>
+              <rect x="18" y="18" width="204" height="84" rx="4" class="svg-bg-white svg-stroke-pine" stroke-width="1.2"/>
+              <text x="30" y="42" font-size="10" font-weight="600" class="svg-text-muted">GRI 401 · 403 BIENESTAR</text>
+              <text x="30" y="70" font-size="20" font-weight="700" class="svg-text-ink">≥ 90% Retención</text>
+              <text x="30" y="90" font-size="10" class="svg-text-gold">-20% estrés alto al Año 3</text>
+
+              <rect x="238" y="18" width="204" height="84" rx="4" class="svg-bg-white svg-stroke-slate" stroke-width="1.2"/>
+              <text x="250" y="42" font-size="10" font-weight="600" class="svg-text-muted">GRI 405 PARIDAD</text>
+              <text x="250" y="70" font-size="20" font-weight="700" class="svg-text-ink">50% Plantilla</text>
+              <text x="250" y="90" font-size="10" class="svg-text-gold">50% dirección desde Año 2</text>
+
+              <rect x="18" y="118" width="204" height="84" rx="4" class="svg-bg-white svg-stroke-gold" stroke-width="1.2"/>
+              <text x="30" y="142" font-size="10" font-weight="600" class="svg-text-muted">GRI 404 FORMACIÓN</text>
+              <text x="30" y="170" font-size="20" font-weight="700" class="svg-text-ink">≥ 80 h / año</text>
+              <text x="30" y="190" font-size="10" class="svg-text-gold">100% certificados Año 3</text>
+
+              <rect x="238" y="118" width="204" height="84" rx="4" class="svg-bg-white svg-stroke-pine" stroke-width="1.2"/>
+              <text x="250" y="142" font-size="10" font-weight="600" class="svg-text-muted">GRI 405 INCLUSIÓN</text>
+              <text x="250" y="170" font-size="20" font-weight="700" class="svg-text-ink">≥ 5% Discapacidad</text>
+              <text x="250" y="190" font-size="10" class="svg-text-gold">100% ajustes en 15 días h.</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 Tarjetas detalladas por Estándar GRI -->
+      <div class="card-grid">
+        <article class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+            <span class="index-num">PILAR 01</span>
+            <span class="tag-badge positive">GRI 401 &amp; 403</span>
+          </div>
+          <h4 class="sub-title">Bienestar Laboral</h4>
+          <ul style="padding-left: 1.15rem; margin: 0; font-size: 0.92rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Retención de talento clave:</strong> ≥ 90% anual.</li>
+            <li><strong>Satisfacción laboral:</strong> ≥ 75% (Año 1), ≥ 80% (Año 2) y ≥ 85% (Año 3).</li>
+            <li><strong>Estrés alto:</strong> reducción de -10% en Año 2 y -20% en Año 3 frente a línea base.</li>
+            <li><strong>Seguridad ocupacional:</strong> 0 accidentes con baja.</li>
+          </ul>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill positive" style="width: 90%;"></div></div>
+        </article>
+
+        <article class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+            <span class="index-num">PILAR 02</span>
+            <span class="tag-badge secondary">GRI 405</span>
+          </div>
+          <h4 class="sub-title">Igualdad de Género y Paridad</h4>
+          <ul style="padding-left: 1.15rem; margin: 0; font-size: 0.92rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Plantilla total:</strong> 50% (± 5 puntos) al Año 3.</li>
+            <li><strong>Dirección ejecutiva:</strong> 50% de paridad desde el Año 2.</li>
+            <li><strong>Puestos técnicos OT:</strong> ≥ 40% representación femenina.</li>
+            <li><strong>Brecha salarial en puestos iguales:</strong> ≤ 1% al Año 3.</li>
+          </ul>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width: 50%;"></div></div>
+        </article>
+
+        <article class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+            <span class="index-num">PILAR 03</span>
+            <span class="tag-badge">GRI 404</span>
+          </div>
+          <h4 class="sub-title">Capacitación Continua</h4>
+          <ul style="padding-left: 1.15rem; margin: 0; font-size: 0.92rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Ingenieros OT:</strong> ≥ 80 horas/año pagadas dentro de la jornada laboral.</li>
+            <li><strong>Personal no técnico:</strong> ≥ 24 horas/año de formación continua.</li>
+            <li><strong>Certificación técnica:</strong> 100% certificado al Año 3 (GICSP, GRID o IEC 62443).</li>
+            <li><strong>Cierre de brecha crítica:</strong> ≥ 85% en competencias OT/NIS2.</li>
+          </ul>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width: 100%;"></div></div>
+        </article>
+
+        <article class="figure-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-sm);">
+            <span class="index-num">PILAR 04</span>
+            <span class="tag-badge positive">GRI 405</span>
+          </div>
+          <h4 class="sub-title">Inclusión y Discapacidad</h4>
+          <ul style="padding-left: 1.15rem; margin: 0; font-size: 0.92rem; display: flex; flex-direction: column; gap: var(--space-xs);">
+            <li><strong>Meta progresiva en plantilla:</strong> al menos 1 persona en Año 1, ≥ 3% en Año 2 y ≥ 5% al Año 3.</li>
+            <li><strong>Ajustes razonables:</strong> 100% resueltos en máximo 15 días hábiles al Año 3.</li>
+            <li><strong>Accesibilidad operativa:</strong> puestos de monitoreo y laboratorio adaptados.</li>
+          </ul>
+          <div class="progress-track" aria-hidden="true"><div class="progress-fill positive" style="width: 75%;"></div></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TEMA 4: ACCIÓN COMUNITARIA Y VOLUNTARIADO -->
+    <!-- ===================================================================== -->
+    <section id="tema-4" class="topic-section reveal-item" aria-labelledby="titulo-tema-4">
+      <!-- Encabezado visual estilizado -->
+      <div class="topic-banner">
+        <svg class="topic-banner-bg" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <pattern id="grid-t4" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--banner-line-soft)" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="1200" height="280" fill="url(#grid-t4)"/>
+          <path d="M 860 220 C 920 120, 1020 120, 1080 220" fill="none" stroke="var(--banner-grid)" stroke-width="2.5"/>
+          <circle cx="970" cy="110" r="28" fill="none" stroke="var(--banner-line)" stroke-width="2"/>
+          <circle cx="885" cy="195" r="14" fill="var(--banner-pine)"/>
+          <circle cx="1055" cy="195" r="14" fill="var(--banner-grid-strong)"/>
+        </svg>
+        <div class="topic-banner-content">
+          <div class="topic-banner-eyebrow">
+            <span class="dossier-pill">Tema 04</span>
+            <span class="banner-std">Programa "Una Sociedad Digitalmente Segura"</span>
+          </div>
+          <h2 id="titulo-tema-4">Acción Comunitaria y Voluntariado</h2>
+          <p class="banner-deck">
+            Llevamos la cultura de prevención cibernética más allá del entorno industrial:
+            formación gratuita a comercios y PYMEs, mentorías semanales, donación de hardware
+            reacondicionado a escuelas técnicas y metas expansivas hacia 2027.
+          </p>
+        </div>
+        <div class="topic-banner-metric">
+          <div class="metric-kicker">Resultado 2026</div>
+          <div class="metric-big">350 Personas</div>
+          <div class="metric-note">250 horas de voluntariado · 13 PYMEs · 12 equipos donados</div>
+        </div>
+      </div>
+
+      <div class="topic-gallery" role="group" aria-label="Imágenes de acción comunitaria y voluntariado">
+        <figure>
+          <img src="Voluntariado.png" alt="Imagen del programa de voluntariado comunitario" loading="lazy" decoding="async">
+          <figcaption>Voluntariado técnico y participación comunitaria</figcaption>
+        </figure>
+      </div>
+
+      <!-- 4.1 Programa + Iniciativas 2026 + Ilustración de Voluntariado -->
+      <div class="split-asymmetric">
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="sub-header-bar">
+            <h3 class="sub-title">Iniciativas Comunitarias Ejecutadas (2026)</h3>
+            <span class="index-num">04.1</span>
+          </div>
+
+          <div class="card-grid" style="gap: var(--space-md);">
+            <article class="figure-card">
+              <span class="tag-badge secondary">Lema Comunitario</span>
+              <h4 class="card-heading" style="margin-top: var(--space-xs);">«Trabajadores conscientes, también nos defienden»</h4>
+              <p style="font-size: 0.9rem;">
+                Nuestros consultores dedicaron horas voluntarias remuneradas a impartir charlas gratuitas
+                sobre <em>phishing</em>, suplantación de identidad y transacciones seguras a comercios
+                locales pequeños, PYMEs y estudiantes universitarios.
+              </p>
+            </article>
+
+            <article class="figure-card">
+              <span class="tag-badge">Octubre 2026</span>
+              <h4 class="card-heading" style="margin-top: var(--space-xs);">Campaña «Mes de Ciberseguridad»</h4>
+              <p style="font-size: 0.9rem;">
+                Despliegue de concursos educativos, talleres abiertos y publicación de guías prácticas
+                de higiene digital para clientes y público general, multiplicando hábitos preventivos
+                fuera de planta.
+              </p>
+            </article>
+
+            <article class="figure-card">
+              <span class="tag-badge positive">Economía Circular</span>
+              <h4 class="card-heading" style="margin-top: var(--space-xs);">Donación Tecnológica a Escuelas</h4>
+              <p style="font-size: 0.9rem;">
+                Reducción directa de <em>e-waste</em> mediante la donación de equipos de cómputo y
+                redes funcionales reacondicionados y sanitizados a escuelas técnicas locales para
+                prácticas de jóvenes.
+              </p>
+            </article>
+
+            <article class="figure-card">
+              <span class="tag-badge secondary">Acompañamiento</span>
+              <h4 class="card-heading" style="margin-top: var(--space-xs);">Mentorías Semanales</h4>
+              <p style="font-size: 0.9rem;">
+                Sesiones continuas de mentoría técnica semanal orientadas a fortalecer competencias
+                digitales en jóvenes en formación y resolver vulnerabilidades cotidianas en PYMEs locales.
+              </p>
+            </article>
+          </div>
+        </div>
+
+        <!-- Ilustración vectorial de Voluntariado Comunitario -->
+        <aside class="visual-frame" aria-label="Ilustración del programa Una Sociedad Digitalmente Segura">
+          <svg viewBox="0 0 460 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Impacto del programa Una Sociedad Digitalmente Segura">
+            <rect width="460" height="390" rx="6" class="svg-bg-stone"/>
+            <rect x="20" y="20" width="420" height="52" rx="4" class="svg-bg-slate"/>
+            <text x="36" y="43" font-size="11" font-weight="700" letter-spacing="1" class="svg-text-white">UNA SOCIEDAD DIGITALMENTE SEGURA</text>
+            <text x="36" y="60" font-size="10" fill="var(--banner-muted)" font-family="var(--font-label)">TRANSFERENCIA TÉCNICA · GUATEMALA Y REGIÓN</text>
+
+            <!-- Ejes de acción -->
+            <rect x="20" y="88" width="420" height="82" rx="4" class="svg-bg-white svg-stroke-outline" stroke-width="1"/>
+            <circle cx="54" cy="129" r="18" class="svg-bg-amber-soft"/>
+            <text x="48" y="134" font-size="13" font-weight="700" class="svg-text-gold">01</text>
+            <text x="86" y="118" font-size="13" font-weight="700" class="svg-text-ink">Prevención de Fraude y Phishing</text>
+            <text x="86" y="138" font-size="11" class="svg-text-muted">Talleres gratuitos para 350 beneficiarios (meta 500 en 2027)</text>
+            <text x="86" y="155" font-size="10" class="svg-text-gold">Protección de datos y transacciones digitales</text>
+
+            <rect x="20" y="182" width="420" height="82" rx="4" class="svg-bg-white svg-stroke-outline" stroke-width="1"/>
+            <circle cx="54" cy="223" r="18" class="svg-bg-slate-soft"/>
+            <text x="48" y="228" font-size="13" font-weight="700" class="svg-text-ink">02</text>
+            <text x="86" y="212" font-size="13" font-weight="700" class="svg-text-ink">Fortalecimiento de PYMEs Locales</text>
+            <text x="86" y="232" font-size="11" class="svg-text-muted">13 organizaciones alcanzadas en 2026 → 20 organizaciones en 2027</text>
+            <text x="86" y="249" font-size="10" class="svg-text-gold">Mentorías semanales y guías prácticas</text>
+
+            <rect x="20" y="276" width="420" height="94" rx="4" class="svg-bg-white svg-stroke-pine" stroke-width="1.2"/>
+            <circle cx="54" cy="323" r="18" class="svg-bg-pine-soft"/>
+            <text x="48" y="328" font-size="13" font-weight="700" class="svg-text-ink">03</text>
+            <text x="86" y="308" font-size="13" font-weight="700" class="svg-text-ink">Reacondicionamiento para Escuelas Técnicas</text>
+            <text x="86" y="328" font-size="11" class="svg-text-muted">12 equipos donados en 2026 → 25 equipos en 2027 (+108%)</text>
+            <text x="86" y="348" font-size="10" class="svg-text-gold">Sinergia directa con Pilar Ambiental (P3 y P4)</text>
+          </svg>
+          <div class="visual-caption">
+            Voluntariado Corporativo: Con 250 horas ejecutadas en 2026, el equipo superó la meta base interna de ≥20 h anuales por colaborador (240 h para una plantilla de 12 personas).
+          </div>
+        </aside>
+      </div>
+
+      <!-- 4.2 Visualización Comparativa Impacto 2026 vs Metas 2027 -->
+      <div class="split-balanced">
+        <div class="figure-card">
+          <div class="sub-header-bar">
+            <div>
+              <span class="index-num">COMPARATIVA DE IMPACTO</span>
+              <h3 class="sub-title" style="margin-top: var(--space-xs);">Resultados 2026 frente a Metas 2027</h3>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="volunteeringChart" aria-label="Gráfico comparativo de impacto comunitario 2026 versus metas 2027"></canvas>
+          </div>
+        </div>
+
+        <div class="figure-card" style="display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-md);">
+          <div>
+            <div class="sub-header-bar">
+              <div>
+                <span class="index-num">TABLERO DE CUMPLIMIENTO</span>
+                <h3 class="sub-title" style="margin-top: var(--space-xs);">Tabla de Impacto Social 2026–2027</h3>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="editorial-table">
+                <thead>
+                  <tr>
+                    <th>Indicador Comunitario</th>
+                    <th>2026</th>
+                    <th>Meta 2027</th>
+                    <th>Crecimiento</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Horas de Voluntariado</strong></td>
+                    <td class="num-cell">250 h</td>
+                    <td class="num-cell">400 h</td>
+                    <td><span class="tag-badge positive">+60.0%</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Personas capacitadas gratis</strong></td>
+                    <td class="num-cell">350</td>
+                    <td class="num-cell">500</td>
+                    <td><span class="tag-badge positive">+42.9%</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>PYMEs alcanzadas</strong></td>
+                    <td class="num-cell">13 org.</td>
+                    <td class="num-cell">20 org.</td>
+                    <td><span class="tag-badge positive">+53.8%</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Equipos donados a escuelas</strong></td>
+                    <td class="num-cell">12 unid.</td>
+                    <td class="num-cell">25 unid.</td>
+                    <td><span class="tag-badge positive">+108.3%</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="aside-box" style="margin: 0;">
+            <div class="index-num">COHERENCIA CON PERFIL ECONÓMICO</div>
+            <p style="font-size: 0.92rem; margin-top: var(--space-xs);">
+              La expansión hacia <strong>400 horas de voluntariado</strong> y <strong>25 equipos donados en 2027</strong>
+              se financia mediante la asignación del <strong>1%–2% de la utilidad neta</strong> definida en el perfil
+              económico y la recuperación de hardware funcional validado bajo las políticas del Pilar Ambiental.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIE DE INFORME Y FUENTES -->
+    <footer class="aside-box" style="margin-top: var(--space-md);">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-meta">Cierre Metodológico y Trazabilidad Documental</span>
+        <span class="dossier-meta">Bastión OT Consultores, S.A. · Hito 3</span>
+      </div>
+      <p style="font-size: 0.875rem; color: var(--on-surface-variant);">
+        <strong>Fuentes integradas:</strong> Entregables del Grupo 17 (Análisis PEST Hito 1, Cuadro de Mando Integral Hito 2,
+        Consolidado Hito 3 Perfil Económico, Pilar Ambiental y Ciclo Tecnológico, Eje Empleados Capital Humano y Programa de Voluntariado 2026).
+        Marcos normativos y referencias técnicas citadas: Global Reporting Initiative (Guía G3, GRI 401, 403, 404 y 405),
+        Estándar AA1000, IEC 62443, Directiva NIS2, NIST SP 800-88, Convenio de Basilea, estudios sectoriales de Ponemon Institute y Dragos,
+        y legislación laboral de Guatemala (Acuerdo Gubernativo 229-2014, Código de Trabajo y Decreto 135-96).
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    // Data for 7-stage OT hardware lifecycle
+    const LIFECYCLE_STAGES = [
+      {
+        badge: `Etapa 1 de 7`,
+        owner: `Responsable: CTO / CFO`,
+        title: `1. Adquisición`,
+        desc: `Evaluación de criterios de compra responsable (vida útil, reparabilidad, eficiencia energética y repuestos), inclusión de cláusulas de recompra o retiro con proveedores y alta inmediata en el inventario de activos OT.`,
+        evidence: `Políticas vinculadas: P10 (Compras responsables) y P5 (Trazabilidad total).`
+      },
+      {
+        badge: `Etapa 2 de 7`,
+        owner: `Responsable: CTO`,
+        title: `2. Uso y mantenimiento`,
+        desc: `Ejecución de mantenimiento preventivo, actualizaciones controladas de firmware y registro sistemático de cambios para prolongar la vida útil operativa sin comprometer la seguridad de planta.`,
+        evidence: `Política vinculada: P3 (Jerarquía de gestión — extensión de vida útil).`
+      },
+      {
+        badge: `Etapa 3 de 7`,
+        owner: `Responsable: CTO`,
+        title: `3. Evaluación al retiro (Punto de decisión circular)`,
+        desc: `Inspección del estado físico y versión de firmware. Si el equipo es apto y seguro tras sanitizarse, retorna al laboratorio o capacitación (≥ 20% meta de reutilización interna) en lugar de pasar a reciclaje.`,
+        evidence: `Políticas vinculadas: P3 (Jerarquía) y P4 (Reutilización con límites).`
+      },
+      {
+        badge: `Etapa 4 de 7`,
+        owner: `Responsable: CTO`,
+        title: `4. Retiro seguro`,
+        desc: `Desconexión supervisada exclusivamente bajo plan de cambios, ventana de mantenimiento aprobada por el cliente y plan de contingencia, registrando cada movimiento en la cadena de custodia.`,
+        evidence: `Políticas vinculadas: P2 (Cero paradas de producción) y P6 (Autorización escrita del cliente).`
+      },
+      {
+        badge: `Etapa 5 de 7`,
+        owner: `Responsable: CTO`,
+        title: `5. Sanitización verificable`,
+        desc: `Borrado definitivo de datos, credenciales, configuraciones de red y lógica de control industrial conforme a NIST SP 800-88, emitiendo un certificado individual por cada equipo.`,
+        evidence: `Políticas vinculadas: P1 (Seguridad primero) y P11 (Personal capacitado).`
+      },
+      {
+        badge: `Etapa 6 de 7`,
+        owner: `Responsable: CTO / CFO`,
+        title: `6. Reciclaje o disposición`,
+        desc: `Separación de baterías, condensadores y materiales peligrosos y entrega documentada únicamente a recicladores y transportistas con licencia ambiental vigente, sin exportación irregular.`,
+        evidence: `Políticas vinculadas: P7 (Gestores autorizados), P8 (Peligrosos) y P9 (Convenio de Basilea).`
+      },
+      {
+        badge: `Etapa 7 de 7`,
+        owner: `Responsable: CEO / CCO`,
+        title: `7. Cierre y reporte`,
+        desc: `Recepción del comprobante de destino final, cierre en el registro único enlazado al inventario OT e incorporación de los 8 indicadores a la Memoria trimestral y anual de RSC.`,
+        evidence: `Política vinculada: P12 (Medición y mejora continua).`
+      }
+    ];
+
+    function scrollToTopic(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    // ROI Calculator: dedicated handlers for dual-input sync
+    function formatUsd(amount) {
+      return `US$ ` + Math.round(amount).toLocaleString(`en-US`);
+    }
+
+    function updateRoiDisplay() {
+      const costEl = document.getElementById(`input-downtime-cost`);
+      const hoursEl = document.getElementById(`input-downtime-hours`);
+      const outputEl = document.getElementById(`roi-avoided-loss`);
+      if (!costEl || !hoursEl || !outputEl) return;
+
+      let cost = parseFloat(costEl.value);
+      let hours = parseFloat(hoursEl.value);
+      if (isNaN(cost)) cost = 75000;
+      if (isNaN(hours)) hours = 6;
+      cost = Math.min(300000, Math.max(50000, cost));
+      hours = Math.min(24, Math.max(1, hours));
+
+      outputEl.textContent = formatUsd(cost * hours);
+    }
+
+    function syncDowntimeFromSlider(val) {
+      const numEl = document.getElementById(`input-downtime-cost`);
+      if (numEl) numEl.value = val;
+      clearPresetActive();
+      updateRoiDisplay();
+    }
+
+    function syncDowntimeFromNumber(val) {
+      const sliderEl = document.getElementById(`slider-downtime-cost`);
+      const clamped = Math.min(300000, Math.max(50000, Number(val) || 50000));
+      if (sliderEl) sliderEl.value = clamped;
+      clearPresetActive();
+      updateRoiDisplay();
+    }
+
+    function syncHoursFromSlider(val) {
+      const numEl = document.getElementById(`input-downtime-hours`);
+      if (numEl) numEl.value = val;
+      clearPresetActive();
+      updateRoiDisplay();
+    }
+
+    function syncHoursFromNumber(val) {
+      const sliderEl = document.getElementById(`slider-downtime-hours`);
+      const clamped = Math.min(24, Math.max(1, Number(val) || 1));
+      if (sliderEl) sliderEl.value = clamped;
+      clearPresetActive();
+      updateRoiDisplay();
+    }
+
+    function clearPresetActive() {
+      const presets = document.querySelectorAll(`.btn-preset`);
+      presets.forEach(function (btn) {
+        btn.classList.remove(`is-active`);
+      });
+    }
+
+    function applyRoiPreset(cost, hours, btn) {
+      const sCost = document.getElementById(`slider-downtime-cost`);
+      const nCost = document.getElementById(`input-downtime-cost`);
+      const sHours = document.getElementById(`slider-downtime-hours`);
+      const nHours = document.getElementById(`input-downtime-hours`);
+      if (sCost) sCost.value = cost;
+      if (nCost) nCost.value = cost;
+      if (sHours) sHours.value = hours;
+      if (nHours) nHours.value = hours;
+
+      clearPresetActive();
+      if (btn) btn.classList.add(`is-active`);
+      updateRoiDisplay();
+    }
+
+    // KPI Table Filter
+    function filterKpiTable(category, btn) {
+      const table = document.getElementById(`kpi-econ-table`);
+      if (!table) return;
+      const rows = table.querySelectorAll(`tbody tr`);
+      rows.forEach(function (row) {
+        const rowCat = row.getAttribute(`data-kpi-cat`);
+        if (category === `all` || rowCat === category) {
+          row.style.display = ``;
+        } else {
+          row.style.display = `none`;
+        }
+      });
+
+      const siblings = btn && btn.parentElement ? btn.parentElement.querySelectorAll(`.btn-filter`) : [];
+      siblings.forEach(function (el) { el.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+    }
+
+    // 7-Stage Lifecycle Selection
+    function selectLifecycleStage(idx, btn) {
+      const stage = LIFECYCLE_STAGES[idx];
+      if (!stage) return;
+
+      const badgeEl = document.getElementById(`stage-badge`);
+      const ownerEl = document.getElementById(`stage-owner`);
+      const titleEl = document.getElementById(`stage-title`);
+      const descEl = document.getElementById(`stage-desc`);
+      const evidenceEl = document.getElementById(`stage-evidence`);
+
+      if (badgeEl) badgeEl.textContent = stage.badge;
+      if (ownerEl) ownerEl.textContent = stage.owner;
+      if (titleEl) titleEl.textContent = stage.title;
+      if (descEl) descEl.textContent = stage.desc;
+      if (evidenceEl) evidenceEl.textContent = stage.evidence;
+
+      const buttons = document.querySelectorAll(`.stage-btn`);
+      buttons.forEach(function (el) {
+        el.classList.remove(`is-active`);
+        el.setAttribute(`aria-selected`, `false`);
+      });
+      if (btn) {
+        btn.classList.add(`is-active`);
+        btn.setAttribute(`aria-selected`, `true`);
+      }
+    }
+
+    // Policies P1-P12 Filter
+    function filterPolicies(cat, btn) {
+      const container = document.getElementById(`policies-container`);
+      if (!container) return;
+      const cards = container.querySelectorAll(`.policy-card`);
+      cards.forEach(function (card) {
+        const cardCat = card.getAttribute(`data-policy-cat`);
+        if (cat === `all` || cardCat === cat) {
+          card.classList.remove(`is-hidden`);
+        } else {
+          card.classList.add(`is-hidden`);
+        }
+      });
+
+      const siblings = btn && btn.parentElement ? btn.parentElement.querySelectorAll(`.btn-filter`) : [];
+      siblings.forEach(function (el) { el.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+    }
+
+    // Charts Initialization
+    let humanChartInstance = null;
+    let volunteeringChartInstance = null;
+
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function buildHumanChart(mode) {
+      const canvas = document.getElementById(`humanCapitalChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const c1 = getToken(`--data-1`);
+      const c2 = getToken(`--data-2`);
+      const c3 = getToken(`--data-3`);
+      const gridColor = getToken(`--outline-variant`);
+      const inkColor = getToken(`--on-surface`);
+
+      const datasets = mode === `equidad` ? [
+        {
+          label: `Paridad plantilla (objetivo % mujeres)`,
+          data: [33, 42, 50],
+          borderColor: c1,
+          backgroundColor: c1,
+          tension: 0.25,
+          borderWidth: 2.5,
+          pointRadius: 5
+        },
+        {
+          label: `Paridad en dirección ejecutiva (%)`,
+          data: [25, 50, 50],
+          borderColor: c2,
+          backgroundColor: c2,
+          tension: 0.25,
+          borderWidth: 2.5,
+          pointRadius: 5
+        },
+        {
+          label: `Inclusión discapacidad (% plantilla)`,
+          data: [8.3, 3, 5],
+          borderColor: c3,
+          backgroundColor: c3,
+          tension: 0.25,
+          borderWidth: 2.5,
+          pointRadius: 5
+        }
+      ] : [
+        {
+          label: `Satisfacción laboral (%)`,
+          data: [75, 80, 85],
+          borderColor: c1,
+          backgroundColor: c1,
+          tension: 0.25,
+          borderWidth: 2.5,
+          pointRadius: 5
+        },
+        {
+          label: `Personal técnico certificado (%)`,
+          data: [50, 75, 100],
+          borderColor: c3,
+          backgroundColor: c3,
+          tension: 0.25,
+          borderWidth: 2.5,
+          pointRadius: 5
+        },
+        {
+          label: `Reducción de estrés alto vs. base (%)`,
+          data: [0, 10, 20],
+          borderColor: c2,
+          backgroundColor: c2,
+          tension: 0.25,
+          borderWidth: 2.5,
+          pointRadius: 5
+        }
+      ];
+
+      // Replace first inclusion datapoint (1 persona of 12 = 8.3% or target trajectory ≥1 persona -> >=3% -> >=5%)
+      if (mode === `equidad`) {
+        datasets[2].label = `Meta mínima discapacidad (≥ % / 1 pers. Año 1)`;
+        datasets[2].data = [1.5, 3, 5];
+      }
+
+      if (humanChartInstance) {
+        humanChartInstance.destroy();
+      }
+
+      humanChartInstance = new Chart(canvas, {
+        type: `line`,
+        data: {
+          labels: [`Año 1 (Línea Base)`, `Año 2`, `Año 3 (Consolidación)`],
+          datasets: datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: inkColor, boxWidth: 12, padding: 14 }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  if (mode === `equidad` && ctx.datasetIndex === 2 && ctx.dataIndex === 0) {
+                    return `Al menos 1 persona contratada en Año 1`;
+                  }
+                  return ctx.dataset.label + `: ` + ctx.parsed.y + `%`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: mode === `equidad` ? 65 : 105,
+              grid: { color: gridColor },
+              ticks: {
+                color: inkColor,
+                callback: function (v) { return v + `%`; }
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: inkColor }
+            }
+          }
+        }
+      });
+    }
+
+    function updateHumanChart(mode, btn) {
+      buildHumanChart(mode);
+      const siblings = btn && btn.parentElement ? btn.parentElement.querySelectorAll(`.btn-filter`) : [];
+      siblings.forEach(function (el) { el.classList.remove(`is-active`); });
+      if (btn) btn.classList.add(`is-active`);
+    }
+
+    function buildVolunteeringChart() {
+      const canvas = document.getElementById(`volunteeringChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const c1 = getToken(`--data-1`);
+      const c2 = getToken(`--data-2`);
+      const gridColor = getToken(`--outline-variant`);
+      const inkColor = getToken(`--on-surface`);
+
+      if (volunteeringChartInstance) {
+        volunteeringChartInstance.destroy();
+      }
+
+      volunteeringChartInstance = new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [
+            `Horas de voluntariado`,
+            `Personas capacitadas`,
+            `PYMEs alcanzadas`,
+            `Equipos donados`
+          ],
+          datasets: [
+            {
+              label: `Resultado 2026`,
+              data: [250, 350, 13, 12],
+              backgroundColor: c1,
+              borderRadius: 2
+            },
+            {
+              label: `Meta 2027`,
+              data: [400, 500, 20, 25],
+              backgroundColor: c2,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: `bottom`,
+              labels: { color: inkColor, boxWidth: 12, padding: 14 }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { color: inkColor }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: inkColor }
+            }
+          }
+        }
+      });
+    }
+
+    function initScrollReveal() {
+      const items = document.querySelectorAll(`.reveal-item`);
+      if (!(`IntersectionObserver` in window)) {
+        items.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach(function (el) { observer.observe(el); });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      updateRoiDisplay();
+      buildHumanChart(`equidad`);
+      buildVolunteeringChart();
+      initScrollReveal();
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+  </script>
+</body>
+</html>

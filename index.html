@@ -914,6 +914,62 @@
     }
     h1.report-title { color: #FFFFFF; }
     .standfirst { color: rgba(255, 255, 255, 0.86); }
+    .project-team {
+      margin: 0 0 var(--space-xl);
+      padding: var(--space-md) var(--space-lg);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-left: 3px solid var(--emerald);
+      border-radius: var(--rounded);
+      background: rgba(255, 255, 255, 0.055);
+    }
+    .project-team-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .project-team-title {
+      margin: 0;
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+    .project-team-note {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.75rem;
+    }
+    .project-team-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-xl);
+      row-gap: 0.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: project-participant;
+    }
+    .project-team-list li {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+      min-width: 0;
+      color: rgba(255, 255, 255, 0.92);
+      font-size: 0.84rem;
+      line-height: 1.4;
+      counter-increment: project-participant;
+    }
+    .project-team-list li::before {
+      content: counter(project-participant, decimal-leading-zero);
+      flex: 0 0 auto;
+      color: #6EE7B7;
+      font-size: 0.68rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
 
     .topic-index-grid {
       position: fixed;
@@ -1052,6 +1108,8 @@
       .topic-nav-btn span.nav-sub { display: none; }
       .topic-banner { padding: var(--space-lg); }
       .topic-section { scroll-margin-top: 6rem; }
+      .project-team-heading { align-items: flex-start; flex-direction: column; gap: 0.1rem; }
+      .project-team-list { grid-template-columns: minmax(0, 1fr); }
     }
 
     @page {
@@ -1124,6 +1182,25 @@
         protegemos infraestructuras críticas y Tecnología de Operación (OT) integrando
         rentabilidad sostenible, circularidad tecnológica, desarrollo humano e impacto comunitario.
       </p>
+
+      <section class="project-team" aria-labelledby="project-team-title">
+        <div class="project-team-heading">
+          <h2 id="project-team-title" class="project-team-title">Equipo del proyecto</h2>
+          <span class="project-team-note">Integrantes · Grupo 17</span>
+        </div>
+        <ol class="project-team-list">
+          <li>Alexander Benjamin Curling</li>
+          <li>Gustavo Alfonso Araniva Gómez</li>
+          <li>Cristian Edilson Argueta Medina</li>
+          <li>José Rodrigo Presa Mariona</li>
+          <li>Juan Ignacio Mijangos Soto</li>
+          <li>Brenda Lissethe García Ortiz</li>
+          <li>Indira de los Angeles Araya Castilla</li>
+          <li>Celina María Alvarado Berluiz</li>
+          <li>Xiomara del Carmen Sáenz Herrera</li>
+          <li>Gustavo Adolfo Leche</li>
+        </ol>
+      </section>
 
       <!-- Índice de los 4 Temas Principales -->
       <nav aria-label="Índice de temas de la Memoria de RSC" class="topic-index-grid">

@@ -1053,6 +1053,56 @@
       .topic-banner { padding: var(--space-lg); }
       .topic-section { scroll-margin-top: 6rem; }
     }
+
+    @page {
+      size: letter portrait;
+      margin: 12mm;
+    }
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        animation: none !important;
+        transition: none !important;
+      }
+      html, body { overflow: visible; }
+      .page-grid {
+        max-width: none;
+        padding: 0;
+        gap: 1.5rem;
+      }
+      .page-grid > header,
+      .topic-index-grid {
+        break-inside: avoid;
+      }
+      .topic-index-grid {
+        position: static;
+        inset: auto;
+        width: auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: var(--space-lg);
+        padding: var(--space-sm);
+        box-shadow: none;
+      }
+      .topic-nav-btn { min-height: 0; }
+      .reveal-item { opacity: 1; transform: none; }
+      .topic-section {
+        break-before: page;
+        scroll-margin-top: 0;
+      }
+      .topic-banner,
+      .topic-gallery figure,
+      .visual-frame,
+      .figure-card,
+      .aside-box,
+      .policy-card,
+      .value-pill-card,
+      table.editorial-table tr {
+        break-inside: avoid;
+      }
+      .topic-gallery img { max-width: 100%; }
+      canvas { max-width: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -1074,30 +1124,6 @@
         protegemos infraestructuras críticas y Tecnología de Operación (OT) integrando
         rentabilidad sostenible, circularidad tecnológica, desarrollo humano e impacto comunitario.
       </p>
-
-      <!-- 4 Cifras Clave de Portada -->
-      <div class="card-grid" aria-label="Indicadores principales del informe">
-        <div class="figure-card">
-          <div class="figure-label">Continuidad Operativa</div>
-          <div class="figure-value">US$ 50k–300k/h</div>
-          <div class="figure-delta">Costo de parada evitada sin detener la planta</div>
-        </div>
-        <div class="figure-card">
-          <div class="figure-label">Ciclo Tecnológico OT</div>
-          <div class="figure-value">100% / ≥ 90%</div>
-          <div class="figure-delta">Sanitización NIST SP 800-88 y desvío de relleno</div>
-        </div>
-        <div class="figure-card">
-          <div class="figure-label">Equidad y Talento</div>
-          <div class="figure-value">50% · ≥ 80 h</div>
-          <div class="figure-delta">Paridad al Año 3 y formación anual por ingeniero</div>
-        </div>
-        <div class="figure-card">
-          <div class="figure-label">Sociedad Digital Segura</div>
-          <div class="figure-value">250 h → 400 h</div>
-          <div class="figure-delta">Voluntariado técnico 2026 frente a meta 2027</div>
-        </div>
-      </div>
 
       <!-- Índice de los 4 Temas Principales -->
       <nav aria-label="Índice de temas de la Memoria de RSC" class="topic-index-grid">
@@ -1424,9 +1450,9 @@
               <div class="figure-delta">Flujo de caja protegido para el cliente</div>
             </div>
             <div class="aside-box" style="margin: 0;">
-              <div class="figure-label">Estándar de Respuesta Bastión OT</div>
-              <div class="figure-value">&lt; 2 h SLA</div>
-              <div class="figure-delta">Remediación MTTR &lt; 4 h · 0 paradas</div>
+              <div class="figure-label">SLA de respuesta Bastión OT</div>
+              <div class="figure-value">&lt; 2 h</div>
+              <div class="figure-delta">Respuesta a incidentes · MTTR de remediación &lt; 4 h · sin paradas no planificadas</div>
             </div>
           </div>
         </div>
@@ -1914,11 +1940,11 @@
 
       <div class="topic-gallery" role="group" aria-label="Ilustraciones de capital humano y diversidad">
         <figure>
-          <img src="CapitalHumano.svg" alt="Equipo diverso colaborando en un entorno de trabajo" loading="lazy" decoding="async">
+          <img src="CapitalHumano.jpg" alt="Equipo diverso colaborando en un entorno de trabajo" loading="lazy" decoding="async">
           <figcaption>Colaboración, bienestar y diversidad del equipo</figcaption>
         </figure>
         <figure>
-          <img src="CapitalHumano1.svg" alt="Personas desarrollando habilidades y aprendiendo en equipo" loading="lazy" decoding="async">
+          <img src="Capacitacion.jpg" alt="Personas desarrollando habilidades y aprendiendo en equipo" loading="lazy" decoding="async">
           <figcaption>Formación continua, crecimiento e inclusión</figcaption>
         </figure>
       </div>
